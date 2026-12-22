@@ -1,0 +1,137 @@
+{
+  "config": {
+    "version": "1.0",
+    "updated_at": "2026-12-23",
+    "note": "Soal orisinal latihan mandiri CPNS SMART TEST. Bukan soal resmi atau bocoran.",
+    "skd": {
+      "duration_minutes": 100,
+      "scoring": {
+        "TWK": { "correct": 5, "wrong": 0, "empty": 0 },
+        "TIU": { "correct": 5, "wrong": 0, "empty": 0 },
+        "TKP": { "min_weight": 1, "max_weight": 5, "empty": 0 }
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "TWK-001",
+      "category": "TWK",
+      "subcategory": "Pancasila",
+      "question": "Nilai yang menekankan pentingnya menjaga persatuan di tengah keberagaman suku, agama, dan budaya merupakan cerminan dari sila ke...",
+      "options": {
+        "A": "Pertama",
+        "B": "Kedua",
+        "C": "Ketiga",
+        "D": "Keempat",
+        "E": "Kelima"
+      },
+      "answer": "C",
+      "explanation": "Sila ketiga Pancasila, 'Persatuan Indonesia', menekankan pentingnya menempatkan persatuan, kesatuan, serta kepentingan bangsa di atas kepentingan pribadi atau golongan.",
+      "difficulty": "Mudah",
+      "source": "Pengembangan mandiri berdasarkan nilai Pancasila",
+      "updated_at": "2026-12-23"
+    },
+    {
+      "id": "TWK-002",
+      "category": "TWK",
+      "subcategory": "UUD 1945",
+      "question": "Dalam sistem ketatanegaraan Indonesia menurut UUD 1945 setelah amandemen, kekuasaan untuk membentuk undang-undang berada di tangan...",
+      "options": {
+        "A": "MPR bersama Presiden",
+        "B": "DPR",
+        "C": "DPD",
+        "D": "Mahkamah Agung",
+        "E": "Mahkamah Konstitusi"
+      },
+      "answer": "B",
+      "explanation": "Pasal 20 ayat (1) UUD 1945 hasil amandemen menyatakan bahwa Dewan Perwakilan Rakyat (DPR) memegang kekuasaan membentuk undang-undang.",
+      "difficulty": "Menengah",
+      "source": "UUD Negara Republik Indonesia Tahun 1945",
+      "updated_at": "2026-12-23"
+    },
+    {
+      "id": "TIU-001",
+      "category": "TIU",
+      "subcategory": "Deret angka",
+      "question": "Tentukan angka selanjutnya dari deret berikut: 3, 6, 12, 24, 48, ...",
+      "options": {
+        "A": "60",
+        "B": "72",
+        "C": "84",
+        "D": "96",
+        "E": "108"
+      },
+      "answer": "D",
+      "explanation": "Pola deret tersebut adalah setiap angka dikalikan 2 dari angka sebelumnya (48 × 2 = 96).",
+      "difficulty": "Mudah",
+      "source": "Soal latihan numerik orisinal",
+      "updated_at": "2026-12-23"
+    },
+    {
+      "id": "TIU-002",
+      "category": "TIU",
+      "subcategory": "Silogisme",
+      "question": "Semua peserta ujian wajib membawa kartu peserta. Budi adalah peserta ujian. Kesimpulan yang paling tepat adalah...",
+      "options": {
+        "A": "Budi mungkin membawa kartu peserta",
+        "B": "Budi wajib membawa kartu peserta",
+        "C": "Budi tidak perlu membawa kartu peserta",
+        "D": "Hanya Budi yang membawa kartu peserta",
+        "E": "Sebagian peserta bukan Budi"
+      },
+      "answer": "B",
+      "explanation": "Berdasarkan premis mayor (semua peserta wajib membawa kartu) dan premis minor (Budi adalah peserta), maka kesimpulan logis yang pasti benar adalah Budi wajib membawa kartu peserta.",
+      "difficulty": "Mudah",
+      "source": "Soal latihan logika orisinal",
+      "updated_at": "2026-12-23"
+    },
+    {
+      "id": "TKP-001",
+      "category": "TKP",
+      "subcategory": "Pelayanan publik",
+      "question": "Saat jam pelayanan hampir berakhir, datang seorang warga lansia yang tampak bingung dengan berkas persyaratan yang kurang lengkap. Sikap Anda yang paling tepat adalah...",
+      "options": {
+        "A": "Menolak karena jam pelayanan sudah hampir selesai dan menyuruhnya kembali besok.",
+        "B": "Menerima berkasnya saja tanpa menjelaskan kekurangannya agar cepat selesai.",
+        "C": "Menyuruh warga tersebut membaca sendiri papan pengumuman persyaratan di lobi.",
+        "D": "Melayani dengan ramah, menjelaskan kekurangan berkas dengan bahasa sederhana, serta memberikan arahan lengkap agar besok tidak bolak-balik.",
+        "E": "Meminta rekan kerja lain untuk menanganinya karena Anda sedang bersiap pulang."
+      },
+      "weights": {
+        "A": 2,
+        "B": 3,
+        "C": 1,
+        "D": 5,
+        "E": 4
+      },
+      "explanation": "Aspek pelayanan publik menilai empati, kejelasan informasi, dan komitmen membantu masyarakat sesuai prosedur dengan ramah dan solutif.",
+      "difficulty": "Menengah",
+      "source": "Soal latihan TKP orisinal",
+      "updated_at": "2026-12-23"
+    },
+    {
+      "id": "TKP-002",
+      "category": "TKP",
+      "subcategory": "Teknologi informasi",
+      "question": "Instansi Anda baru saja menerapkan aplikasi persuratan digital baru. Sebagian rekan kerja senior merasa kesulitan menggunakannya. Langkah yang paling Anda pilih adalah...",
+      "options": {
+        "A": "Fokus mengerjakan pekerjaan sendiri karena itu bukan tugas Anda.",
+        "B": "Mempelajari aplikasi dengan cepat lalu menawarkan diri membantu atau membuat panduan singkat untuk rekan kerja.",
+        "C": "Mengeluh kepada atasan bahwa aplikasi baru justru memperlambat kerja.",
+        "D": "Tetap menggunakan cara manual karena lebih terbiasa.",
+        "E": "Menunggu rekan lain yang ahli untuk mengajarkan semuanya."
+      },
+      "weights": {
+        "A": 2,
+        "B": 5,
+        "C": 1,
+        "D": 1,
+        "E": 3
+      },
+      "explanation": "Skor tertinggi mencerminkan adaptabilitas terhadap teknologi informasi serta semangat kolaborasi dalam meningkatkan kinerja tim.",
+      "difficulty": "Menengah",
+      "source": "Soal latihan TKP orisinal",
+      "updated_at": "2026-12-23"
+    }
+  ]
+}
