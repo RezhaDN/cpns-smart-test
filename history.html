@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Riwayat & Statistik - CPNS SMART TEST</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-light: #16325C;
+      --accent: #2563EB;
+      --bg: #F4F7FB;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #16A34A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 32px; }
+    .topbar {
+      background: var(--navy); color: var(--white); padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .topbar-btn {
+      background: rgba(255,255,255,0.15); color: var(--white); border: none;
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .wrap { padding: 16px; }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .stat-box { background: var(--bg); padding: 10px 6px; border-radius: 10px; }
+    .stat-box strong { display: block; font-size: 18px; color: var(--navy); }
+    .stat-box span { font-size: 11px; color: var(--muted); }
+
+    /* Target Harian */
+    .target-row { display: flex; gap: 8px; align-items: center; }
+    .target-input {
+      width: 72px; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; font-weight: 700; text-align: center;
+    }
+    .btn {
+      background: var(--navy); color: var(--white); border: none;
+      padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-outline {
+      background: var(--white); color: var(--navy); border: 1.5px solid var(--navy);
+      width: 100%; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Grafik Batang Sederhana */
+    .chart {
+      display: flex; align-items: flex-end; justify-content: space-around;
+      height: 110px; gap: 6px; padding-top: 12px; border-bottom: 1px solid var(--border);
+    }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bar {
+      width: 100%; max-width: 28px; background: var(--accent);
+      border-radius: 6px 6px 0 0; min-height: 6px; transition: height 0.3s;
+    }
+    .bar-val { font-size: 10px; font-weight: 700; color: var(--navy); }
+    .bar-lbl { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+    /* Daftar Riwayat */
+    .hist-item {
+      border-bottom: 1px solid var(--border); padding: 10px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .hist-item:last-child { border-bottom: none; }
+    .hist-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .hist-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .hist-score {
+      background: #EFF6FF; color: var(--navy); font-weight: 800;
+      font-size: 14px; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+    }
+
+    /* Sertifikat Latihan */
+    .cert {
+      border: 2px solid var(--navy); border-radius: 12px; padding: 16px;
+      text-align: center; background: #F8FAFC; display: none; margin-top: 12px;
+    }
+    .cert h3 { color: var(--navy); font-size: 15px; margin-bottom: 4px; }
+    .cert-name { font-size: 18px; font-weight: 800; color: var(--accent); margin: 8px 0; }
+    .cert-note { font-size: 10px; color: #991B1B; margin-top: 10px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="topbar-btn" onclick="location.href='./index.html'">← Dashboard</button>
+    <div style="font-size:14px;font-weight:700;">Riwayat & Statistik</div>
+    <div style="width:60px;"></div>
+  </div>
+
+  <div class="wrap">
+    <!-- Ringkasan Statistik -->
+    <div class="card">
+      <div class="card-title">Ringkasan Perkembangan</div>
+      <div class="stat-row">
+        <div class="stat-box"><strong id="sTotal">0</strong><span>Total Sesi</span></div>
+        <div class="stat-box"><strong id="sAvg">0</strong><span>Rata-rata</span></div>
+        <div class="stat-box"><strong id="sBest">0</strong><span>Tertinggi</span></div>
+      </div>
+    </div>
+
+    <!-- Grafik 7 Sesi Terakhir -->
+    <div class="card">
+      <div class="card-title">Grafik Skor (Terakhir)</div>
+      <div class="chart" id="scoreChart"></div>
+      <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;" id="chartHint">Belum ada data latihan</div>
+    </div>
+
+    <!-- Target Latihan Harian -->
+    <div class="card">
+      <div class="card-title">Target Latihan Harian</div>
+      <div class="target-row">
+        <input type="number" id="targetInput" class="target-input" min="1" max="10" value="1">
+        <span style="font-size:12px;color:var(--muted);flex:1;">sesi / hari</span>
+        <button class="btn" onclick="saveTarget()">Simpan</button>
+      </div>
+    </div>
+
+    <!-- Daftar Riwayat -->
+    <div class="card">
+      <div class="card-title">Riwayat Nilai</div>
+      <div id="historyList"></div>
+    </div>
+
+    <!-- Sertifikat Latihan Mandiri -->
+    <div class="card">
+      <div class="card-title">Sertifikat Latihan Mandiri</div>
+      <button class="btn-outline" onclick="toggleCert()">📄 Tampilkan Sertifikat Latihan</button>
+      <div class="cert" id="certBox">
+        <h3>SERTIFIKAT LATIHAN MANDIRI</h3>
+        <div style="font-size:11px;color:var(--muted);">CPNS SMART TEST</div>
+        <div style="font-size:12px;margin-top:8px;">Diberikan kepada:</div>
+        <div class="cert-name" id="certName">Peserta</div>
+        <div style="font-size:12px;" id="certDetail">Telah menyelesaikan 0 sesi latihan mandiri.</div>
+        <div class="cert-note">Bukan sertifikat resmi pemerintah / BKN. Hanya untuk dokumentasi belajar mandiri.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let userName = "Peserta";
+    if (tg) {
+      tg.ready();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userName = tg.initDataUnsafe.user.first_name || "Peserta";
+      }
+    }
+
+    const history = JSON.parse(localStorage.getItem("cpns_history") || "[]");
+    document.getElementById("targetInput").value = localStorage.getItem("cpns_target") || "1";
+
+    function saveTarget() {
+      const v = Math.max(1, Number(document.getElementById("targetInput").value || 1));
+      localStorage.setItem("cpns_target", String(v));
+      if (tg && tg.showAlert) tg.showAlert(`Target latihan harian disimpan: ${v} sesi/hari.`);
+      else alert(`Target latihan harian disimpan: ${v} sesi/hari.`);
+    }
+
+    function renderAll() {
+      document.getElementById("sTotal").textContent = history.length;
+      if (history.length > 0) {
+        const scores = history.map(h => h.total);
+        const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+        const best = Math.max(...scores);
+        document.getElementById("sAvg").textContent = avg;
+        document.getElementById("sBest").textContent = best;
+
+        // Grafik maksimal 7 sesi terakhir (urutan lama -> baru)
+        const recent = history.slice(0, 7).reverse();
+        const maxVal = Math.max(...recent.map(r => r.total), 10);
+        const chartEl = document.getElementById("scoreChart");
+        chartEl.innerHTML = recent.map((r, i) => {
+          const pct = Math.max(10, Math.round((r.total / maxVal) * 100));
+          return `<div class="bar-col">
+            <div class="bar-val">${r.total}</div>
+            <div class="bar" style="height:${pct}%"></div>
+            <div class="bar-lbl">#${i + 1}</div>
+          </div>`;
+        }).join("");
+        document.getElementById("chartHint").textContent = `Menampilkan ${recent.length} sesi terakhir`;
+
+        // Daftar riwayat
+        document.getElementById("historyList").innerHTML = history.map(h => `
+          <div class="hist-item">
+            <div>
+              <div class="hist-title">${h.title}</div>
+              <div class="hist-meta">${h.date} • TWK ${h.twk} | TIU ${h.tiu} | TKP ${h.tkp}</div>
+            </div>
+            <div class="hist-score">${h.total}</div>
+          </div>
+        `).join("");
+      } else {
+        document.getElementById("historyList").innerHTML =
+          `<div style="font-size:12px;color:var(--muted);text-align:center;padding:10px 0;">Belum ada riwayat. Mulai tes dari dashboard!</div>`;
+      }
+
+      document.getElementById("certName").textContent = userName;
+      document.getElementById("certDetail").textContent =
+        `Telah menyelesaikan ${history.length} sesi latihan mandiri dengan skor tertinggi ${document.getElementById("sBest").textContent} poin.`;
+    }
+
+    function toggleCert() {
+      const box = document.getElementById("certBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
