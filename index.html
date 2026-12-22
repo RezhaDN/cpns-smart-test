@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CPNS SMART TEST</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-light: #16325C;
+      --accent: #2563EB;
+      --bg: #F4F7FB;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 24px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 20px 16px 28px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-user {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .greeting {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Kartu Statistik Singkat */
+    .stats-card {
+      background: var(--white);
+      margin: -18px 16px 16px;
+      padding: 14px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.08);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 8px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .stat-item span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Slot Iklan / Sponsor */
+    .ad-box {
+      margin: 0 16px 16px;
+      background: var(--white);
+      border: 1px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ad-label {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .ad-text {
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .ad-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Section Title */
+    .section-title {
+      padding: 0 16px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Grid Menu Utama */
+    .menu-grid {
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-card:active {
+      transform: scale(0.97);
+      background: #F1F5F9;
+    }
+
+    .menu-card.primary {
+      grid-column: span 2;
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-icon {
+      font-size: 22px;
+    }
+
+    .menu-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .menu-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .menu-card.primary .menu-sub {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 20px 16px 0;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">CPNS SMART TEST</div>
+      <div class="badge-user" id="userBadge">Peserta</div>
+    </div>
+    <div class="greeting" id="greetingText">Selamat datang! Siap latihan CPNS hari ini?</div>
+  </div>
+
+  <!-- Statistik Ringkas -->
+  <div class="stats-card">
+    <div class="stat-item">
+      <strong id="statLatihan">0</strong>
+      <span>Sesi Selesai</span>
+    </div>
+    <div class="stat-item">
+      <strong id="statSkor">-</strong>
+      <span>Skor Terakhir</span>
+    </div>
+    <div class="stat-item">
+      <strong id="statStreak">0 🔥</strong>
+      <span>Streak Hari</span>
+    </div>
+  </div>
+
+  <!-- Slot Banner / Sponsor (Wajib Berlabel IKLAN) -->
+  <div class="ad-box" id="bannerSponsor">
+    <div>
+      <span class="ad-label">IKLAN</span>
+      <div class="ad-text">Rekomendasi E-Book &amp; Tryout SKD CPNS terbaru (Tautan afiliasi dapat menghasilkan komisi).</div>
+    </div>
+    <button class="ad-btn" onclick="openMenu('Rekomendasi Produk')">Lihat</button>
+  </div>
+
+  <!-- 11 Menu Utama -->
+  <div class="section-title">Menu Utama</div>
+  <div class="menu-grid">
+    <!-- 1. Mulai Tes -->
+    <button class="menu-card primary" onclick="openMenu('Mulai Tes')">
+      <div>
+        <div class="menu-title">Mulai Tes</div>
+        <div class="menu-sub">Pilih latihan bebas atau simulasi cepat</div>
+      </div>
+      <div class="menu-icon">▶️</div>
+    </button>
+
+    <!-- 2. Simulasi SKD CPNS -->
+    <button class="menu-card" onclick="openMenu('Simulasi SKD CPNS')">
+      <div class="menu-icon">⏱️</div>
+      <div class="menu-title">Simulasi SKD</div>
+      <div class="menu-sub">TWK, TIU, &amp; TKP</div>
+    </button>
+
+    <!-- 3. Latihan TWK -->
+    <button class="menu-card" onclick="openMenu('Latihan TWK')">
+      <div class="menu-icon">🇮🇩</div>
+      <div class="menu-title">Latihan TWK</div>
+      <div class="menu-sub">Wawasan Kebangsaan</div>
+    </button>
+
+    <!-- 4. Latihan TIU -->
+    <button class="menu-card" onclick="openMenu('Latihan TIU')">
+      <div class="menu-icon">🧠</div>
+      <div class="menu-title">Latihan TIU</div>
+      <div class="menu-sub">Intelegensia Umum</div>
+    </button>
+
+    <!-- 5. Latihan TKP -->
+    <button class="menu-card" onclick="openMenu('Latihan TKP')">
+      <div class="menu-icon">🤝</div>
+      <div class="menu-title">Latihan TKP</div>
+      <div class="menu-sub">Karakteristik Pribadi</div>
+    </button>
+
+    <!-- 6. Bank Soal -->
+    <button class="menu-card" onclick="openMenu('Bank Soal')">
+      <div class="menu-icon">📚</div>
+      <div class="menu-title">Bank Soal</div>
+      <div class="menu-sub">Kumpulan materi</div>
+    </button>
+
+    <!-- 7. Pembahasan Soal -->
+    <button class="menu-card" onclick="openMenu('Pembahasan Soal')">
+      <div class="menu-icon">💡</div>
+      <div class="menu-title">Pembahasan</div>
+      <div class="menu-sub">Kunci &amp; penjelasan</div>
+    </button>
+
+    <!-- 8. Riwayat Nilai -->
+    <button class="menu-card" onclick="openMenu('Riwayat Nilai')">
+      <div class="menu-icon">📊</div>
+      <div class="menu-title">Riwayat Nilai</div>
+      <div class="menu-sub">Rekap skor latihan</div>
+    </button>
+
+    <!-- 9. Peringkat Peserta -->
+    <button class="menu-card" onclick="openMenu('Peringkat Peserta')">
+      <div class="menu-icon">🏆</div>
+      <div class="menu-title">Peringkat</div>
+      <div class="menu-sub">Leaderboard mingguan</div>
+    </button>
+
+    <!-- 10. Tips dan Strategi CPNS -->
+    <button class="menu-card" onclick="openMenu('Tips dan Strategi CPNS')">
+      <div class="menu-icon">🎯</div>
+      <div class="menu-title">Tips &amp; Strategi</div>
+      <div class="menu-sub">Panduan belajar</div>
+    </button>
+
+    <!-- 11. Profil Pengguna -->
+    <button class="menu-card" onclick="openMenu('Profil Pengguna')">
+      <div class="menu-icon">👤</div>
+      <div class="menu-title">Profil</div>
+      <div class="menu-sub">Target &amp; akun</div>
+    </button>
+  </div>
+
+  <div class="footer-note">
+    Platform latihan mandiri berbasis Telegram.<br>
+    Hasil latihan bukan merupakan hasil resmi seleksi CPNS.
+  </div>
+
+  <script>
+    // Inisialisasi Telegram Web App
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user) {
+        const nama = user.first_name || "Peserta";
+        document.getElementById("userBadge").textContent = nama;
+        document.getElementById("greetingText").textContent = `Halo, ${nama}! Siap latihan CPNS hari ini?`;
+      }
+    }
+
+    function openMenu(menuName) {
+      const pesan = `Menu "${menuName}" akan segera aktif pada tahap berikutnya.`;
+      if (tg && tg.showAlert) {
+        tg.showAlert(pesan);
+      } else {
+        alert(pesan);
+      }
+    }
+  </script>
+</body>
+</html>
