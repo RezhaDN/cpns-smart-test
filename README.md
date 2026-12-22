@@ -1,0 +1,1 @@
+# cpns-smart-test
