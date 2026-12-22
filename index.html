@@ -15,6 +15,12 @@
       --text: #1E293B;
       --muted: #64748B;
       --border: #E2E8F0;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
     }
 
     * {
@@ -28,8 +34,10 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 24px;
+      padding-bottom: 32px;
     }
+
+    .hidden { display: none !important; }
 
     /* Header */
     .header {
@@ -44,15 +52,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .brand {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
+    .brand { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; }
     .badge-user {
       background: rgba(255, 255, 255, 0.15);
       padding: 6px 12px;
@@ -60,13 +63,9 @@
       font-size: 12px;
       font-weight: 600;
     }
+    .greeting { font-size: 14px; opacity: 0.9; }
 
-    .greeting {
-      font-size: 14px;
-      opacity: 0.9;
-    }
-
-    /* Kartu Statistik Singkat */
+    /* Statistik Ringkas */
     .stats-card {
       background: var(--white);
       margin: -18px 16px 16px;
@@ -78,17 +77,8 @@
       text-align: center;
       gap: 8px;
     }
-
-    .stat-item strong {
-      display: block;
-      font-size: 18px;
-      color: var(--navy);
-    }
-
-    .stat-item span {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .stat-item strong { display: block; font-size: 18px; color: var(--navy); }
+    .stat-item span { font-size: 11px; color: var(--muted); }
 
     /* Slot Iklan / Sponsor */
     .ad-box {
@@ -102,10 +92,9 @@
       justify-content: space-between;
       gap: 10px;
     }
-
     .ad-label {
       display: inline-block;
-      background: #FEF3C7;
+      background: var(--amber-bg);
       color: #92400E;
       font-size: 10px;
       font-weight: 700;
@@ -113,13 +102,7 @@
       border-radius: 4px;
       margin-bottom: 4px;
     }
-
-    .ad-text {
-      font-size: 12px;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
+    .ad-text { font-size: 12px; color: var(--text); line-height: 1.4; }
     .ad-btn {
       background: var(--navy);
       color: var(--white);
@@ -133,12 +116,7 @@
     }
 
     /* Section Title */
-    .section-title {
-      padding: 0 16px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-    }
+    .section-title { padding: 0 16px 10px; font-size: 14px; font-weight: 700; color: var(--navy); }
 
     /* Grid Menu Utama */
     .menu-grid {
@@ -147,7 +125,6 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-
     .menu-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -155,17 +132,11 @@
       padding: 16px 12px;
       text-align: left;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-
-    .menu-card:active {
-      transform: scale(0.97);
-      background: #F1F5F9;
-    }
-
+    .menu-card:active { transform: scale(0.97); background: #F1F5F9; }
     .menu-card.primary {
       grid-column: span 2;
       background: var(--navy);
@@ -175,24 +146,10 @@
       align-items: center;
       justify-content: space-between;
     }
-
-    .menu-icon {
-      font-size: 22px;
-    }
-
-    .menu-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .menu-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .menu-card.primary .menu-sub {
-      color: rgba(255, 255, 255, 0.8);
-    }
+    .menu-icon { font-size: 22px; }
+    .menu-title { font-size: 14px; font-weight: 700; }
+    .menu-sub { font-size: 11px; color: var(--muted); }
+    .menu-card.primary .menu-sub { color: rgba(255, 255, 255, 0.8); }
 
     .footer-note {
       text-align: center;
@@ -201,154 +158,687 @@
       padding: 20px 16px 0;
       line-height: 1.4;
     }
+
+    /* Top Bar (Quiz & Result) */
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .timer-badge {
+      background: #EF4444;
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quiz Container */
+    .quiz-wrap { padding: 16px; }
+    .progress-bar-bg {
+      height: 6px;
+      background: var(--border);
+      border-radius: 4px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .q-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-text { font-size: 15px; line-height: 1.55; color: var(--text); margin-bottom: 16px; font-weight: 500; }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--text);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: #EFF6FF;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .opt-key {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .opt-btn.selected .opt-key { background: var(--accent); color: var(--white); }
+
+    /* Navigasi Nomor Soal */
+    .nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .num-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .num-btn.answered { background: var(--green-bg); border-color: var(--green); color: #166534; }
+    .num-btn.current { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+    .quiz-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline { background: var(--white); border: 1.5px solid var(--navy); color: var(--navy); }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-danger { background: var(--green); color: var(--white); width: 100%; }
+
+    /* Result & Review */
+    .result-wrap { padding: 16px; }
+    .score-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .score-total { font-size: 40px; font-weight: 800; margin: 4px 0; }
+    .score-sub { font-size: 12px; opacity: 0.85; }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .breakdown-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .breakdown-card strong { display: block; font-size: 20px; color: var(--navy); }
+    .breakdown-card span { font-size: 11px; color: var(--muted); }
+
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .review-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .rb-ok { background: var(--green-bg); color: #166534; }
+    .rb-bad { background: var(--red-bg); color: #991B1B; }
+    .rb-tkp { background: var(--amber-bg); color: #92400E; }
+    .exp-box {
+      background: #F8FAFC;
+      border-left: 3px solid var(--accent);
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <div class="header">
-    <div class="header-top">
-      <div class="brand">CPNS SMART TEST</div>
-      <div class="badge-user" id="userBadge">Peserta</div>
-    </div>
-    <div class="greeting" id="greetingText">Selamat datang! Siap latihan CPNS hari ini?</div>
-  </div>
-
-  <!-- Statistik Ringkas -->
-  <div class="stats-card">
-    <div class="stat-item">
-      <strong id="statLatihan">0</strong>
-      <span>Sesi Selesai</span>
-    </div>
-    <div class="stat-item">
-      <strong id="statSkor">-</strong>
-      <span>Skor Terakhir</span>
-    </div>
-    <div class="stat-item">
-      <strong id="statStreak">0 🔥</strong>
-      <span>Streak Hari</span>
-    </div>
-  </div>
-
-  <!-- Slot Banner / Sponsor (Wajib Berlabel IKLAN) -->
-  <div class="ad-box" id="bannerSponsor">
-    <div>
-      <span class="ad-label">IKLAN</span>
-      <div class="ad-text">Rekomendasi E-Book &amp; Tryout SKD CPNS terbaru (Tautan afiliasi dapat menghasilkan komisi).</div>
-    </div>
-    <button class="ad-btn" onclick="openMenu('Rekomendasi Produk')">Lihat</button>
-  </div>
-
-  <!-- 11 Menu Utama -->
-  <div class="section-title">Menu Utama</div>
-  <div class="menu-grid">
-    <!-- 1. Mulai Tes -->
-    <button class="menu-card primary" onclick="openMenu('Mulai Tes')">
-      <div>
-        <div class="menu-title">Mulai Tes</div>
-        <div class="menu-sub">Pilih latihan bebas atau simulasi cepat</div>
+  <!-- VIEW 1: DASHBOARD -->
+  <div id="view-dashboard">
+    <div class="header">
+      <div class="header-top">
+        <div class="brand">CPNS SMART TEST</div>
+        <div class="badge-user" id="userBadge">Peserta</div>
       </div>
-      <div class="menu-icon">▶️</div>
-    </button>
+      <div class="greeting" id="greetingText">Selamat datang! Siap latihan CPNS hari ini?</div>
+    </div>
 
-    <!-- 2. Simulasi SKD CPNS -->
-    <button class="menu-card" onclick="openMenu('Simulasi SKD CPNS')">
-      <div class="menu-icon">⏱️</div>
-      <div class="menu-title">Simulasi SKD</div>
-      <div class="menu-sub">TWK, TIU, &amp; TKP</div>
-    </button>
+    <div class="stats-card">
+      <div class="stat-item">
+        <strong id="statLatihan">0</strong>
+        <span>Sesi Selesai</span>
+      </div>
+      <div class="stat-item">
+        <strong id="statSkor">-</strong>
+        <span>Skor Terakhir</span>
+      </div>
+      <div class="stat-item">
+        <strong id="statStreak">0 🔥</strong>
+        <span>Streak Hari</span>
+      </div>
+    </div>
 
-    <!-- 3. Latihan TWK -->
-    <button class="menu-card" onclick="openMenu('Latihan TWK')">
-      <div class="menu-icon">🇮🇩</div>
-      <div class="menu-title">Latihan TWK</div>
-      <div class="menu-sub">Wawasan Kebangsaan</div>
-    </button>
+    <!-- Banner Sponsor (Tampil di Dashboard, Tersembunyi Saat Ujian) -->
+    <div class="ad-box">
+      <div>
+        <span class="ad-label">IKLAN</span>
+        <div class="ad-text">Rekomendasi E-Book &amp; Tryout SKD CPNS terbaru (Tautan afiliasi dapat menghasilkan komisi).</div>
+      </div>
+      <button class="ad-btn" onclick="showNotice('Menu Rekomendasi Produk & Afiliasi akan dibuka pada tahap berikutnya.')">Lihat</button>
+    </div>
 
-    <!-- 4. Latihan TIU -->
-    <button class="menu-card" onclick="openMenu('Latihan TIU')">
-      <div class="menu-icon">🧠</div>
-      <div class="menu-title">Latihan TIU</div>
-      <div class="menu-sub">Intelegensia Umum</div>
-    </button>
+    <div class="section-title">Menu Utama</div>
+    <div class="menu-grid">
+      <button class="menu-card primary" onclick="startExam('ALL', 'Latihan Campuran')">
+        <div>
+          <div class="menu-title">Mulai Tes</div>
+          <div class="menu-sub">Kerjakan seluruh soal latihan sekarang</div>
+        </div>
+        <div class="menu-icon">▶️</div>
+      </button>
 
-    <!-- 5. Latihan TKP -->
-    <button class="menu-card" onclick="openMenu('Latihan TKP')">
-      <div class="menu-icon">🤝</div>
-      <div class="menu-title">Latihan TKP</div>
-      <div class="menu-sub">Karakteristik Pribadi</div>
-    </button>
+      <button class="menu-card" onclick="startExam('ALL', 'Simulasi SKD CPNS')">
+        <div class="menu-icon">⏱️</div>
+        <div class="menu-title">Simulasi SKD</div>
+        <div class="menu-sub">TWK, TIU, &amp; TKP</div>
+      </button>
 
-    <!-- 6. Bank Soal -->
-    <button class="menu-card" onclick="openMenu('Bank Soal')">
-      <div class="menu-icon">📚</div>
-      <div class="menu-title">Bank Soal</div>
-      <div class="menu-sub">Kumpulan materi</div>
-    </button>
+      <button class="menu-card" onclick="startExam('TWK', 'Latihan TWK')">
+        <div class="menu-icon">🇮🇩</div>
+        <div class="menu-title">Latihan TWK</div>
+        <div class="menu-sub">Wawasan Kebangsaan</div>
+      </button>
 
-    <!-- 7. Pembahasan Soal -->
-    <button class="menu-card" onclick="openMenu('Pembahasan Soal')">
-      <div class="menu-icon">💡</div>
-      <div class="menu-title">Pembahasan</div>
-      <div class="menu-sub">Kunci &amp; penjelasan</div>
-    </button>
+      <button class="menu-card" onclick="startExam('TIU', 'Latihan TIU')">
+        <div class="menu-icon">🧠</div>
+        <div class="menu-title">Latihan TIU</div>
+        <div class="menu-sub">Intelegensia Umum</div>
+      </button>
 
-    <!-- 8. Riwayat Nilai -->
-    <button class="menu-card" onclick="openMenu('Riwayat Nilai')">
-      <div class="menu-icon">📊</div>
-      <div class="menu-title">Riwayat Nilai</div>
-      <div class="menu-sub">Rekap skor latihan</div>
-    </button>
+      <button class="menu-card" onclick="startExam('TKP', 'Latihan TKP')">
+        <div class="menu-icon">🤝</div>
+        <div class="menu-title">Latihan TKP</div>
+        <div class="menu-sub">Karakteristik Pribadi</div>
+      </button>
 
-    <!-- 9. Peringkat Peserta -->
-    <button class="menu-card" onclick="openMenu('Peringkat Peserta')">
-      <div class="menu-icon">🏆</div>
-      <div class="menu-title">Peringkat</div>
-      <div class="menu-sub">Leaderboard mingguan</div>
-    </button>
+      <button class="menu-card" onclick="showBankInfo()">
+        <div class="menu-icon">📚</div>
+        <div class="menu-title">Bank Soal</div>
+        <div class="menu-sub" id="bankCountSub">Memuat soal...</div>
+      </button>
 
-    <!-- 10. Tips dan Strategi CPNS -->
-    <button class="menu-card" onclick="openMenu('Tips dan Strategi CPNS')">
-      <div class="menu-icon">🎯</div>
-      <div class="menu-title">Tips &amp; Strategi</div>
-      <div class="menu-sub">Panduan belajar</div>
-    </button>
+      <button class="menu-card" onclick="showNotice('Pembahasan otomatis muncul setelah Anda menyelesaikan ujian.')">
+        <div class="menu-icon">💡</div>
+        <div class="menu-title">Pembahasan</div>
+        <div class="menu-sub">Kunci &amp; penjelasan</div>
+      </button>
 
-    <!-- 11. Profil Pengguna -->
-    <button class="menu-card" onclick="openMenu('Profil Pengguna')">
-      <div class="menu-icon">👤</div>
-      <div class="menu-title">Profil</div>
-      <div class="menu-sub">Target &amp; akun</div>
-    </button>
+      <button class="menu-card" onclick="showHistory()">
+        <div class="menu-icon">📊</div>
+        <div class="menu-title">Riwayat Nilai</div>
+        <div class="menu-sub">Rekap skor latihan</div>
+      </button>
+
+      <button class="menu-card" onclick="showNotice('Peringkat mingguan peserta akan aktif setelah backend database terhubung.')">
+        <div class="menu-icon">🏆</div>
+        <div class="menu-title">Peringkat</div>
+        <div class="menu-sub">Leaderboard mingguan</div>
+      </button>
+
+      <button class="menu-card" onclick="showNotice('Tips: Kerjakan TKP lebih dulu atau soal yang paling mudah agar waktu tidak habis.')">
+        <div class="menu-icon">🎯</div>
+        <div class="menu-title">Tips &amp; Strategi</div>
+        <div class="menu-sub">Panduan belajar</div>
+      </button>
+
+      <button class="menu-card" onclick="showProfile()">
+        <div class="menu-icon">👤</div>
+        <div class="menu-title">Profil</div>
+        <div class="menu-sub">Target &amp; akun</div>
+      </button>
+    </div>
+
+    <div class="footer-note">
+      Platform latihan mandiri berbasis Telegram.<br>
+      Hasil latihan bukan merupakan hasil resmi seleksi CPNS.
+    </div>
   </div>
 
-  <div class="footer-note">
-    Platform latihan mandiri berbasis Telegram.<br>
-    Hasil latihan bukan merupakan hasil resmi seleksi CPNS.
+  <!-- VIEW 2: UJIAN (TANPA IKLAN) -->
+  <div id="view-quiz" class="hidden">
+    <div class="topbar">
+      <button class="topbar-btn" onclick="confirmExit()">← Keluar</button>
+      <div style="font-size:13px;font-weight:700;" id="quizTitle">Ujian</div>
+      <div class="timer-badge" id="timerDisplay">00:00</div>
+    </div>
+
+    <div class="quiz-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <div class="q-meta">
+        <span id="qCategory">-</span>
+        <span id="qCounter">Soal 1 / 1</span>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" id="qText">Memuat pertanyaan...</div>
+        <div id="optionsContainer"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-outline" id="btnPrev" onclick="prevQuestion()">← Sebelumnya</button>
+        <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Berikutnya →</button>
+      </div>
+
+      <div class="section-title" style="padding:8px 0 8px;">Navigasi Nomor Soal</div>
+      <div class="nav-grid" id="navGrid"></div>
+
+      <button class="btn btn-danger" onclick="confirmFinish()">✅ Selesai Ujian &amp; Lihat Nilai</button>
+    </div>
+  </div>
+
+  <!-- VIEW 3: HASIL & PEMBAHASAN -->
+  <div id="view-result" class="hidden">
+    <div class="topbar">
+      <button class="topbar-btn" onclick="backToDashboard()">← Dashboard</button>
+      <div style="font-size:14px;font-weight:700;">Hasil Latihan</div>
+      <div style="width:60px;"></div>
+    </div>
+
+    <div class="result-wrap">
+      <div class="score-box">
+        <div class="score-sub" id="resultTitle">Ringkasan Nilai</div>
+        <div class="score-total" id="resultTotal">0</div>
+        <div class="score-sub" id="resultSummary">Benar: 0 | Salah: 0 | Kosong: 0</div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="breakdown-card">
+          <strong id="scoreTWK">0</strong>
+          <span>Nilai TWK</span>
+        </div>
+        <div class="breakdown-card">
+          <strong id="scoreTIU">0</strong>
+          <span>Nilai TIU</span>
+        </div>
+        <div class="breakdown-card">
+          <strong id="scoreTKP">0</strong>
+          <span>Nilai TKP</span>
+        </div>
+      </div>
+
+      <!-- Slot Banner di Halaman Hasil -->
+      <div class="ad-box" style="margin:0 0 16px;">
+        <div>
+          <span class="ad-label">IKLAN</span>
+          <div class="ad-text">Ingin bahas lebih banyak soal SKD? Cek rekomendasi buku persiapan CPNS terbaik.</div>
+        </div>
+        <button class="ad-btn" onclick="showNotice('Tautan afiliasi akan dibuka pada tahap berikutnya.')">Cek</button>
+      </div>
+
+      <div class="section-title" style="padding:0 0 10px;">Pembahasan Soal</div>
+      <div id="reviewContainer"></div>
+
+      <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="backToDashboard()">Kembali ke Dashboard</button>
+      <div class="footer-note">Hasil di atas adalah skor latihan mandiri, bukan hasil resmi seleksi CPNS.</div>
+    </div>
   </div>
 
   <script>
     // Inisialisasi Telegram Web App
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let tgUser = { first_name: "Peserta", id: "guest" };
     if (tg) {
       tg.ready();
       tg.expand();
-      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        const nama = user.first_name || "Peserta";
-        document.getElementById("userBadge").textContent = nama;
-        document.getElementById("greetingText").textContent = `Halo, ${nama}! Siap latihan CPNS hari ini?`;
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        tgUser = tg.initDataUnsafe.user;
+      }
+    }
+    document.getElementById("userBadge").textContent = tgUser.first_name || "Peserta";
+    document.getElementById("greetingText").textContent = `Halo, ${tgUser.first_name || "Peserta"}! Siap latihan CPNS hari ini?`;
+
+    // State Aplikasi
+    let db = { config: null, questions: [] };
+    let activeQuestions = [];
+    let userAnswers = {};
+    let currentIndex = 0;
+    let timerInterval = null;
+    let remainingSeconds = 0;
+    let currentExamTitle = "";
+
+    function showNotice(msg) {
+      if (tg && tg.showAlert) tg.showAlert(msg);
+      else alert(msg);
+    }
+
+    function loadStats() {
+      const history = JSON.parse(localStorage.getItem("cpns_history") || "[]");
+      document.getElementById("statLatihan").textContent = history.length;
+      if (history.length > 0) {
+        document.getElementById("statSkor").textContent = history[0].total;
+      }
+      const streak = Number(localStorage.getItem("cpns_streak") || "0");
+      document.getElementById("statStreak").textContent = `${streak} 🔥`;
+    }
+
+    async function loadQuestionBank() {
+      try {
+        const res = await fetch("./questions.json?v=" + Date.now());
+        db = await res.json();
+        document.getElementById("bankCountSub").textContent = `${db.questions.length} soal tersedia`;
+      } catch (e) {
+        document.getElementById("bankCountSub").textContent = "Gagal memuat soal";
       }
     }
 
-    function openMenu(menuName) {
-      const pesan = `Menu "${menuName}" akan segera aktif pada tahap berikutnya.`;
-      if (tg && tg.showAlert) {
-        tg.showAlert(pesan);
-      } else {
-        alert(pesan);
+    function switchView(viewId) {
+      document.getElementById("view-dashboard").classList.add("hidden");
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-result").classList.add("hidden");
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function startExam(category, title) {
+      if (!db.questions || db.questions.length === 0) {
+        showNotice("Bank soal belum selesai dimuat. Pastikan koneksi internet aktif.");
+        return;
+      }
+      activeQuestions = category === "ALL"
+        ? [...db.questions]
+        : db.questions.filter(q => q.category === category);
+
+      if (activeQuestions.length === 0) {
+        showNotice(`Belum ada soal untuk kategori ${category}.`);
+        return;
+      }
+
+      currentExamTitle = title;
+      userAnswers = {};
+      currentIndex = 0;
+
+      // Hitung durasi proporsional (minimal 2 menit untuk latihan singkat)
+      const durasiPerSoal = 55; // ~55 detik per soal
+      remainingSeconds = Math.max(120, activeQuestions.length * durasiPerSoal);
+
+      document.getElementById("quizTitle").textContent = title;
+      switchView("view-quiz");
+      renderQuestion();
+      renderNavGrid();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          showNotice("Waktu ujian habis! Jawaban Anda akan dihitung otomatis.");
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const s = String(remainingSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      document.getElementById("qCategory").textContent = `${q.category} • ${q.subcategory}`;
+      document.getElementById("qCounter").textContent = `Soal ${currentIndex + 1} / ${activeQuestions.length}`;
+      document.getElementById("qText").textContent = q.question;
+
+      const pct = ((currentIndex + 1) / activeQuestions.length) * 100;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      ["A", "B", "C", "D", "E"].forEach(key => {
+        if (!q.options[key]) return;
+        const btn = document.createElement("button");
+        btn.className = "opt-btn" + (userAnswers[q.id] === key ? " selected" : "");
+        btn.innerHTML = `<span class="opt-key">${key}</span><span>${q.options[key]}</span>`;
+        btn.onclick = () => {
+          userAnswers[q.id] = key;
+          renderQuestion();
+          renderNavGrid();
+        };
+        container.appendChild(btn);
+      });
+
+      document.getElementById("btnPrev").disabled = currentIndex === 0;
+      document.getElementById("btnNext").textContent =
+        currentIndex === activeQuestions.length - 1 ? "Cek Nomor" : "Berikutnya →";
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.textContent = idx + 1;
+        btn.className = "num-btn";
+        if (userAnswers[q.id]) btn.classList.add("answered");
+        if (idx === currentIndex) btn.classList.add("current");
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+          renderNavGrid();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        renderNavGrid();
       }
     }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        renderNavGrid();
+      } else {
+        confirmFinish();
+      }
+    }
+
+    function confirmExit() {
+      if (confirm("Keluar dari ujian? Progres jawaban sesi ini akan hilang.")) {
+        clearInterval(timerInterval);
+        backToDashboard();
+      }
+    }
+
+    function confirmFinish() {
+      const belum = activeQuestions.filter(q => !userAnswers[q.id]).length;
+      const pesan = belum > 0
+        ? `Masih ada ${belum} soal belum dijawab. Yakin ingin mengakhiri ujian?`
+        : "Semua soal sudah dijawab. Akhiri ujian dan lihat nilai sekarang?";
+      if (confirm(pesan)) finishExam();
+    }
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      const scoring = (db.config && db.config.skd && db.config.skd.scoring) || {
+        TWK: { correct: 5, wrong: 0, empty: 0 },
+        TIU: { correct: 5, wrong: 0, empty: 0 },
+        TKP: { empty: 0 }
+      };
+
+      let scoreTWK = 0, scoreTIU = 0, scoreTKP = 0;
+      let benar = 0, salah = 0, kosong = 0;
+      const reviewEl = document.getElementById("reviewContainer");
+      reviewEl.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[q.id] || null;
+        let badgeHtml = "";
+        let detailText = "";
+
+        if (q.category === "TKP") {
+          const pts = chosen ? (q.weights[chosen] || 0) : (scoring.TKP.empty || 0);
+          scoreTKP += pts;
+          if (!chosen) kosong++;
+          badgeHtml = `<span class="review-badge rb-tkp">TKP • Skor Anda: ${pts} poin</span>`;
+          detailText = `<strong>Jawaban Anda:</strong> ${chosen ? chosen + ". " + q.options[chosen] : "Tidak dijawab"}<br><strong>Bobot:</strong> A=${q.weights.A}, B=${q.weights.B}, C=${q.weights.C}, D=${q.weights.D}, E=${q.weights.E}`;
+        } else {
+          const isCorrect = chosen === q.answer;
+          if (!chosen) {
+            kosong++;
+            badgeHtml = `<span class="review-badge rb-bad">${q.category} • Kosong (0)</span>`;
+          } else if (isCorrect) {
+            benar++;
+            const pts = scoring[q.category].correct;
+            if (q.category === "TWK") scoreTWK += pts;
+            if (q.category === "TIU") scoreTIU += pts;
+            badgeHtml = `<span class="review-badge rb-ok">${q.category} • Benar (+${pts})</span>`;
+          } else {
+            salah++;
+            badgeHtml = `<span class="review-badge rb-bad">${q.category} • Salah (0)</span>`;
+          }
+          detailText = `<strong>Jawaban Anda:</strong> ${chosen || "Kosong"} | <strong>Kunci:</strong> ${q.answer}`;
+        }
+
+        const card = document.createElement("div");
+        card.className = "review-card";
+        card.innerHTML = `
+          ${badgeHtml}
+          <div style="font-size:14px;font-weight:600;margin-bottom:6px;">${idx + 1}. ${q.question}</div>
+          <div style="font-size:12px;color:#475569;">${detailText}</div>
+          <div class="exp-box"><strong>Pembahasan:</strong> ${q.explanation}</div>
+        `;
+        reviewEl.appendChild(card);
+      });
+
+      const total = scoreTWK + scoreTIU + scoreTKP;
+      document.getElementById("resultTitle").textContent = currentExamTitle;
+      document.getElementById("resultTotal").textContent = total;
+      document.getElementById("resultSummary").textContent = `Benar: ${benar} | Salah: ${salah} | Kosong: ${kosong}`;
+      document.getElementById("scoreTWK").textContent = scoreTWK;
+      document.getElementById("scoreTIU").textContent = scoreTIU;
+      document.getElementById("scoreTKP").textContent = scoreTKP;
+
+      // Simpan ke riwayat lokal
+      const history = JSON.parse(localStorage.getItem("cpns_history") || "[]");
+      history.unshift({
+        date: new Date().toLocaleDateString("id-ID"),
+        title: currentExamTitle,
+        total, twk: scoreTWK, tiu: scoreTIU, tkp: scoreTKP
+      });
+      localStorage.setItem("cpns_history", JSON.stringify(history.slice(0, 20)));
+      localStorage.setItem("cpns_streak", String(Math.max(1, Number(localStorage.getItem("cpns_streak") || "0"))));
+      loadStats();
+
+      switchView("view-result");
+    }
+
+    function backToDashboard() {
+      switchView("view-dashboard");
+    }
+
+    function showBankInfo() {
+      const twk = db.questions.filter(q => q.category === "TWK").length;
+      const tiu = db.questions.filter(q => q.category === "TIU").length;
+      const tkp = db.questions.filter(q => q.category === "TKP").length;
+      showNotice(`Bank Soal Aktif:\n• TWK: ${twk} soal\n• TIU: ${tiu} soal\n• TKP: ${tkp} soal\nTotal: ${db.questions.length} soal`);
+    }
+
+    function showHistory() {
+      const history = JSON.parse(localStorage.getItem("cpns_history") || "[]");
+      if (history.length === 0) {
+        showNotice("Belum ada riwayat nilai. Silakan mulai latihan pertama Anda!");
+        return;
+      }
+      const lines = history.slice(0, 5).map(h => `• ${h.date} - ${h.title}: ${h.total} poin`);
+      showNotice("5 Riwayat Latihan Terakhir:\n" + lines.join("\n"));
+    }
+
+    function showProfile() {
+      showNotice(`Profil Peserta\nNama: ${tgUser.first_name || "Peserta"}\nTelegram ID: ${tgUser.id || "guest"}\n(Data riwayat saat ini tersimpan di perangkat Anda).`);
+    }
+
+    loadStats();
+    loadQuestionBank();
   </script>
 </body>
 </html>
