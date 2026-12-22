@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Admin Panel - CPNS SMART TEST</title>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --accent: #2563EB;
+      --bg: #F4F7FB;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #16A34A;
+      --red: #DC2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .topbar {
+      background: var(--navy); color: var(--white); padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .topbar-btn {
+      background: rgba(255,255,255,0.15); color: var(--white); border: none;
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tabs {
+      display: flex; background: var(--white); border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab {
+      flex: 1; padding: 12px 10px; border: none; background: transparent;
+      font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap;
+      border-bottom: 2px solid transparent; cursor: pointer;
+    }
+    .tab.active { color: var(--navy); border-bottom-color: var(--navy); }
+    .wrap { padding: 16px; }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin: 8px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 13px; background: var(--white);
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      width: 100%; padding: 11px; border: none; border-radius: 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 10px;
+    }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-red { background: var(--red); color: var(--white); padding: 6px 10px; width: auto; margin-top: 0; font-size: 11px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-box { background: var(--bg); padding: 10px; border-radius: 10px; text-align: center; }
+    .stat-box strong { display: block; font-size: 16px; color: var(--navy); }
+    .stat-box span { font-size: 11px; color: var(--muted); }
+    .q-item {
+      border-bottom: 1px solid var(--border); padding: 10px 0;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .q-item:last-child { border-bottom: none; }
+    .hidden { display: none !important; }
+    .notice {
+      background: #FEF3C7; color: #92400E; padding: 10px 12px;
+      border-radius: 10px; font-size: 11px; line-height: 1.4; margin-bottom: 12px;
+    }
+    .code-out {
+      width: 100%; height: 140px; font-family: monospace; font-size: 11px;
+      background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 8px; margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="topbar-btn" onclick="location.href='./index.html'">← App</button>
+    <div style="font-size:14px;font-weight:700;">Admin Panel</div>
+    <div style="width:52px;"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('soal', this)">Bank Soal</button>
+    <button class="tab" onclick="openTab('iklan', this)">Iklan & Sponsor</button>
+    <button class="tab" onclick="openTab('uang', this)">Pendapatan</button>
+    <button class="tab" onclick="openTab('config', this)">Aturan Ujian</button>
+  </div>
+
+  <div class="wrap">
+    <div class="notice">
+      <strong>Mode Aman (Rp0):</strong> Halaman ini berjalan lokal di browser Anda untuk menyiapkan pembaruan data tanpa menyimpan rahasia bot di sisi klien.
+    </div>
+
+    <!-- TAB 1: BANK SOAL -->
+    <div id="tab-soal">
+      <div class="card">
+        <div class="card-title">Tambah Soal Baru</div>
+        <div class="row2">
+          <div>
+            <label>Kategori</label>
+            <select id="qCat" onchange="toggleTkpFields()">
+              <option value="TWK">TWK</option>
+              <option value="TIU">TIU</option>
+              <option value="TKP">TKP</option>
+            </select>
+          </div>
+          <div>
+            <label>Subkategori</label>
+            <input id="qSub" placeholder="Contoh: Pancasila">
+          </div>
+        </div>
+        <label>Pertanyaan</label>
+        <textarea id="qText" placeholder="Tulis pertanyaan orisinal..."></textarea>
+        <label>Pilihan A</label><input id="optA">
+        <label>Pilihan B</label><input id="optB">
+        <label>Pilihan C</label><input id="optC">
+        <label>Pilihan D</label><input id="optD">
+        <label>Pilihan E</label><input id="optE">
+
+        <div id="ansWrap">
+          <label>Kunci Jawaban (TWK/TIU)</label>
+          <select id="qAns"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+        </div>
+        <div id="tkpWrap" class="hidden">
+          <label>Bobot TKP (A,B,C,D,E dipisah koma, contoh: 2,3,1,5,4)</label>
+          <input id="qWeights" placeholder="2,3,1,5,4">
+        </div>
+
+        <label>Penjelasan / Pembahasan</label>
+        <textarea id="qExp" placeholder="Jelaskan alasan jawaban..."></textarea>
+        <button class="btn btn-primary" onclick="addQuestion()">+ Tambah ke Daftar Soal</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Daftar Soal (<span id="qCount">0</span>)</div>
+        <div id="qList"></div>
+        <button class="btn btn-green" onclick="generateJson()">📋 Generate JSON untuk GitHub</button>
+        <textarea id="jsonOutput" class="code-out hidden" readonly></textarea>
+      </div>
+    </div>
+
+    <!-- TAB 2: IKLAN & SPONSOR -->
+    <div id="tab-iklan" class="hidden">
+      <div class="card">
+        <div class="card-title">Pengaturan Banner & Sponsor</div>
+        <label>Status Iklan</label>
+        <select id="adStatus">
+          <option value="on">Aktif (Dashboard, Bank Soal, Hasil)</option>
+          <option value="off">Nonaktif</option>
+        </select>
+        <label>Teks Sponsor / Afiliasi (Wajib label IKLAN)</label>
+        <textarea id="adText">Rekomendasi E-Book & Tryout SKD CPNS terbaru (Tautan afiliasi dapat menghasilkan komisi).</textarea>
+        <label>Tautan Afiliasi Resmi</label>
+        <input id="adLink" placeholder="https://...">
+        <label>Batas Frekuensi Interstitial (per sesi)</label>
+        <input type="number" id="adFreq" value="1" min="0" max="5">
+        <button class="btn btn-primary" onclick="saveAds()">Simpan Pengaturan Iklan</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: PENDAPATAN -->
+    <div id="tab-uang" class="hidden">
+      <div class="card">
+        <div class="card-title">Ringkasan Pendapatan</div>
+        <div class="stat-grid">
+          <div class="stat-box"><strong id="revActual">Rp0</strong><span>Aktual (Diterima)</span></div>
+          <div class="stat-box"><strong id="revEst">Rp0</strong><span>Estimasi</span></div>
+          <div class="stat-box"><strong id="revUnpaid">Rp0</strong><span>Belum Dibayar</span></div>
+          <div class="stat-box"><strong id="revClicks">0</strong><span>Klik Afiliasi</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Catat Pendapatan / Klik</div>
+        <div class="row2">
+          <div><label>Aktual (Rp)</label><input type="number" id="inActual" value="0"></div>
+          <div><label>Estimasi (Rp)</label><input type="number" id="inEst" value="0"></div>
+        </div>
+        <div class="row2">
+          <div><label>Belum Dibayar (Rp)</label><input type="number" id="inUnpaid" value="0"></div>
+          <div><label>Total Klik Afiliasi</label><input type="number" id="inClicks" value="0"></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveRevenue()">Simpan Laporan</button>
+      </div>
+    </div>
+
+    <!-- TAB 4: ATURAN UJIAN -->
+    <div id="tab-config" class="hidden">
+      <div class="card">
+        <div class="card-title">Konfigurasi Simulasi SKD</div>
+        <label>Durasi Ujian (menit)</label>
+        <input type="number" id="cfgDur" value="100">
+        <div class="row2">
+          <div><label>Skor Benar TWK</label><input type="number" id="cfgTwk" value="5"></div>
+          <div><label>Skor Benar TIU</label><input type="number" id="cfgTiu" value="5"></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveCfg()">Terapkan ke Export JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let db = {
+      config: {
+        version: "1.0",
+        updated_at: new Date().toISOString().slice(0, 10),
+        note: "Soal orisinal latihan mandiri CPNS SMART TEST. Bukan soal resmi atau bocoran.",
+        skd: {
+          duration_minutes: 100,
+          scoring: {
+            TWK: { correct: 5, wrong: 0, empty: 0 },
+            TIU: { correct: 5, wrong: 0, empty: 0 },
+            TKP: { min_weight: 1, max_weight: 5, empty: 0 }
+          }
+        }
+      },
+      questions: []
+    };
+
+    function openTab(name, el) {
+      ["soal", "iklan", "uang", "config"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
+      document.getElementById("tab-" + name).classList.remove("hidden");
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function toggleTkpFields() {
+      const isTkp = document.getElementById("qCat").value === "TKP";
+      document.getElementById("ansWrap").classList.toggle("hidden", isTkp);
+      document.getElementById("tkpWrap").classList.toggle("hidden", !isTkp);
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./questions.json?v=" + Date.now());
+        db = await res.json();
+        document.getElementById("cfgDur").value = db.config.skd.duration_minutes || 100;
+        document.getElementById("cfgTwk").value = db.config.skd.scoring.TWK.correct || 5;
+        document.getElementById("cfgTiu").value = db.config.skd.scoring.TIU.correct || 5;
+      } catch (e) {}
+      renderList();
+      loadLocalAdmin();
+    }
+
+    function renderList() {
+      document.getElementById("qCount").textContent = db.questions.length;
+      document.getElementById("qList").innerHTML = db.questions.map((q, i) => `
+        <div class="q-item">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#0B1F3A;">${q.id} • ${q.category} (${q.subcategory})</div>
+            <div style="font-size:12px;color:#475569;">${q.question.slice(0, 70)}...</div>
+          </div>
+          <button class="btn btn-red" onclick="delQ(${i})">Hapus</button>
+        </div>
+      `).join("");
+    }
+
+    function addQuestion() {
+      const cat = document.getElementById("qCat").value;
+      const num = String(db.questions.filter(q => q.category === cat).length + 1).padStart(3, "0");
+      const q = {
+        id: `${cat}-${num}`,
+        category: cat,
+        subcategory: document.getElementById("qSub").value || "Umum",
+        question: document.getElementById("qText").value.trim(),
+        options: {
+          A: document.getElementById("optA").value,
+          B: document.getElementById("optB").value,
+          C: document.getElementById("optC").value,
+          D: document.getElementById("optD").value,
+          E: document.getElementById("optE").value
+        },
+        explanation: document.getElementById("qExp").value.trim(),
+        difficulty: "Menengah",
+        source: "Pengembangan mandiri",
+        updated_at: new Date().toISOString().slice(0, 10)
+      };
+      if (!q.question) return alert("Pertanyaan wajib diisi.");
+      if (cat === "TKP") {
+        const w = (document.getElementById("qWeights").value || "1,2,3,4,5").split(",").map(n => Number(n.trim()) || 1);
+        q.weights = { A: w[0]||1, B: w[1]||2, C: w[2]||3, D: w[3]||4, E: w[4]||5 };
+      } else {
+        q.answer = document.getElementById("qAns").value;
+      }
+      db.questions.push(q);
+      renderList();
+      alert("Soal ditambahkan! Tekan 'Generate JSON' lalu tempel ke questions.json di GitHub.");
+    }
+
+    function delQ(idx) {
+      if (confirm("Hapus soal ini?")) {
+        db.questions.splice(idx, 1);
+        renderList();
+      }
+    }
+
+    function generateJson() {
+      const out = document.getElementById("jsonOutput");
+      out.value = JSON.stringify(db, null, 2);
+      out.classList.remove("hidden");
+      out.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(out.value).catch(() => {});
+      alert("JSON siap disalin! Tempel hasilnya ke file questions.json di GitHub.");
+    }
+
+    function saveAds() {
+      localStorage.setItem("cpns_admin_ads", JSON.stringify({
+        status: document.getElementById("adStatus").value,
+        text: document.getElementById("adText").value,
+        link: document.getElementById("adLink").value,
+        freq: document.getElementById("adFreq").value
+      }));
+      alert("Pengaturan iklan disimpan!");
+    }
+
+    function saveRevenue() {
+      const r = {
+        actual: Number(document.getElementById("inActual").value || 0),
+        est: Number(document.getElementById("inEst").value || 0),
+        unpaid: Number(document.getElementById("inUnpaid").value || 0),
+        clicks: Number(document.getElementById("inClicks").value || 0)
+      };
+      localStorage.setItem("cpns_admin_rev", JSON.stringify(r));
+      loadLocalAdmin();
+      alert("Laporan pendapatan diperbarui!");
+    }
+
+    function saveCfg() {
+      db.config.skd.duration_minutes = Number(document.getElementById("cfgDur").value || 100);
+      db.config.skd.scoring.TWK.correct = Number(document.getElementById("cfgTwk").value || 5);
+      db.config.skd.scoring.TIU.correct = Number(document.getElementById("cfgTiu").value || 5);
+      alert("Aturan ujian diperbarui di memori. Buka tab Bank Soal lalu Generate JSON untuk menyimpan.");
+    }
+
+    function loadLocalAdmin() {
+      const r = JSON.parse(localStorage.getItem("cpns_admin_rev") || "{}");
+      const fmt = n => "Rp" + Number(n || 0).toLocaleString("id-ID");
+      document.getElementById("revActual").textContent = fmt(r.actual);
+      document.getElementById("revEst").textContent = fmt(r.est);
+      document.getElementById("revUnpaid").textContent = fmt(r.unpaid);
+      document.getElementById("revClicks").textContent = r.clicks || 0;
+    }
+
+    init();
+  </script>
+</body>
+</html>
