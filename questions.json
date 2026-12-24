@@ -1,10 +1,11 @@
 {
   "config": {
-    "version": "1.0",
-    "updated_at": "2026-12-23",
-    "note": "Soal orisinal latihan mandiri CPNS SMART TEST. Bukan soal resmi atau bocoran.",
+    "version": "2.0",
+    "updated_at": "2026-12-24",
+    "note": "Soal orisinal latihan mandiri CPNS SMART TEST. Acuan struktur SKD: KepmenPANRB 321/2024. Bukan soal resmi atau bocoran.",
     "skd": {
       "duration_minutes": 100,
+      "passing_grade": { "TWK": 65, "TIU": 80, "TKP": 166 },
       "scoring": {
         "TWK": { "correct": 5, "wrong": 0, "empty": 0 },
         "TIU": { "correct": 5, "wrong": 0, "empty": 0 },
@@ -18,54 +19,120 @@
       "category": "TWK",
       "subcategory": "Pancasila",
       "question": "Nilai yang menekankan pentingnya menjaga persatuan di tengah keberagaman suku, agama, dan budaya merupakan cerminan dari sila ke...",
-      "options": {
-        "A": "Pertama",
-        "B": "Kedua",
-        "C": "Ketiga",
-        "D": "Keempat",
-        "E": "Kelima"
-      },
+      "options": { "A": "Pertama", "B": "Kedua", "C": "Ketiga", "D": "Keempat", "E": "Kelima" },
       "answer": "C",
       "explanation": "Sila ketiga Pancasila, 'Persatuan Indonesia', menekankan pentingnya menempatkan persatuan, kesatuan, serta kepentingan bangsa di atas kepentingan pribadi atau golongan.",
       "difficulty": "Mudah",
       "source": "Pengembangan mandiri berdasarkan nilai Pancasila",
-      "updated_at": "2026-12-23"
+      "updated_at": "2026-12-24"
     },
     {
       "id": "TWK-002",
       "category": "TWK",
       "subcategory": "UUD 1945",
       "question": "Dalam sistem ketatanegaraan Indonesia menurut UUD 1945 setelah amandemen, kekuasaan untuk membentuk undang-undang berada di tangan...",
-      "options": {
-        "A": "MPR bersama Presiden",
-        "B": "DPR",
-        "C": "DPD",
-        "D": "Mahkamah Agung",
-        "E": "Mahkamah Konstitusi"
-      },
+      "options": { "A": "MPR bersama Presiden", "B": "DPR", "C": "DPD", "D": "Mahkamah Agung", "E": "Mahkamah Konstitusi" },
       "answer": "B",
       "explanation": "Pasal 20 ayat (1) UUD 1945 hasil amandemen menyatakan bahwa Dewan Perwakilan Rakyat (DPR) memegang kekuasaan membentuk undang-undang.",
       "difficulty": "Menengah",
       "source": "UUD Negara Republik Indonesia Tahun 1945",
-      "updated_at": "2026-12-23"
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TWK-003",
+      "category": "TWK",
+      "subcategory": "NKRI",
+      "question": "Bentuk negara Indonesia sebagaimana ditegaskan dalam Pasal 1 ayat (1) UUD 1945 adalah...",
+      "options": { "A": "Negara Serikat berbentuk Republik", "B": "Negara Kesatuan berbentuk Republik", "C": "Negara Kesatuan berbentuk Parlementer", "D": "Negara Federal berbentuk Presidensial", "E": "Negara Monarki Konstitusional" },
+      "answer": "B",
+      "explanation": "Pasal 1 ayat (1) UUD 1945 berbunyi: 'Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.'",
+      "difficulty": "Mudah",
+      "source": "UUD Negara Republik Indonesia Tahun 1945",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TWK-004",
+      "category": "TWK",
+      "subcategory": "Bhinneka Tunggal Ika",
+      "question": "Makna utama semboyan Bhinneka Tunggal Ika dalam kehidupan berbangsa dan bernegara adalah...",
+      "options": {
+        "A": "Menyeragamkan seluruh budaya daerah menjadi satu budaya nasional",
+        "B": "Menghapus perbedaan bahasa daerah di ruang publik",
+        "C": "Berbeda-beda tetapi tetap satu jua dalam bingkai NKRI",
+        "D": "Membatasi aktivitas kelompok masyarakat berdasarkan daerah asal",
+        "E": "Mengutamakan budaya daerah mayoritas di atas budaya lain"
+      },
+      "answer": "C",
+      "explanation": "Bhinneka Tunggal Ika mengajarkan toleransi dan persatuan di tengah keberagaman suku, agama, ras, dan antargolongan.",
+      "difficulty": "Mudah",
+      "source": "Pengembangan mandiri wawasan kebangsaan",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TWK-005",
+      "category": "TWK",
+      "subcategory": "Integritas",
+      "question": "Seorang pegawai negeri menolak pemberian hadiah dari warga yang sedang mengurus perizinan meskipun hadiah tersebut diberikan setelah urusan selesai. Sikap ini mencerminkan...",
+      "options": {
+        "A": "Ketidakpedulian terhadap masyarakat",
+        "B": "Sikap kaku dalam pelayanan",
+        "C": "Integritas dan pencegahan gratifikasi",
+        "D": "Kurangnya kemampuan komunikasi sosial",
+        "E": "Pelanggaran etika kesopanan"
+      },
+      "answer": "C",
+      "explanation": "Menolak pemberian yang berhubungan dengan jabatan atau pelayanan publik merupakan bentuk nyata integritas dan kepatuhan terhadap aturan antigratifikasi.",
+      "difficulty": "Mudah",
+      "source": "Pengembangan mandiri materi integritas",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TWK-006",
+      "category": "TWK",
+      "subcategory": "Bela Negara",
+      "question": "Contoh nyata keikutsertaan warga negara dalam upaya bela negara di lingkungan pekerjaan sehari-hari sebagai ASN adalah...",
+      "options": {
+        "A": "Menunda pelayanan publik saat pekerjaan menumpuk",
+        "B": "Mengutamakan kepentingan pribadi di atas tugas negara",
+        "C": "Bekerja profesional, disiplin, serta setia pada Pancasila dan UUD 1945",
+        "D": "Menyebarkan dokumen internal instansi ke media sosial",
+        "E": "Mengabaikan prosedur kerja demi mempercepat urusan pribadi"
+      },
+      "answer": "C",
+      "explanation": "Bela negara tidak hanya melalui kekuatan militer, tetapi juga melalui pengabdian sesuai profesi dengan disiplin, integritas, dan kesetiaan pada ideologi negara.",
+      "difficulty": "Mudah",
+      "source": "Pengembangan mandiri materi bela negara",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TWK-007",
+      "category": "TWK",
+      "subcategory": "Bahasa Negara",
+      "question": "Manakah penulisan kalimat efektif dan baku yang paling tepat untuk surat dinas resmi?",
+      "options": {
+        "A": "Kepada seluruh pegawai-pegawai diharapkan hadir tepat waktu.",
+        "B": "Seluruh pegawai diharapkan hadir tepat waktu.",
+        "C": "Demi untuk kelancaran acara, semua pegawai wajib hadir.",
+        "D": "Seluruh pegawai-pegawai diwajibkan agar supaya hadir.",
+        "E": "Di dalam rapat itu membahas tentang anggaran tahunan."
+      },
+      "answer": "B",
+      "explanation": "Kalimat B efektif dan baku karena tidak mengandung pemborosan kata (pleonasme) seperti 'seluruh pegawai-pegawai' atau 'demi untuk'.",
+      "difficulty": "Menengah",
+      "source": "Pengembangan mandiri Bahasa Indonesia baku",
+      "updated_at": "2026-12-24"
     },
     {
       "id": "TIU-001",
       "category": "TIU",
       "subcategory": "Deret angka",
       "question": "Tentukan angka selanjutnya dari deret berikut: 3, 6, 12, 24, 48, ...",
-      "options": {
-        "A": "60",
-        "B": "72",
-        "C": "84",
-        "D": "96",
-        "E": "108"
-      },
+      "options": { "A": "60", "B": "72", "C": "84", "D": "96", "E": "108" },
       "answer": "D",
       "explanation": "Pola deret tersebut adalah setiap angka dikalikan 2 dari angka sebelumnya (48 × 2 = 96).",
       "difficulty": "Mudah",
       "source": "Soal latihan numerik orisinal",
-      "updated_at": "2026-12-23"
+      "updated_at": "2026-12-24"
     },
     {
       "id": "TIU-002",
@@ -83,7 +150,73 @@
       "explanation": "Berdasarkan premis mayor (semua peserta wajib membawa kartu) dan premis minor (Budi adalah peserta), maka kesimpulan logis yang pasti benar adalah Budi wajib membawa kartu peserta.",
       "difficulty": "Mudah",
       "source": "Soal latihan logika orisinal",
-      "updated_at": "2026-12-23"
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TIU-003",
+      "category": "TIU",
+      "subcategory": "Analogi verbal",
+      "question": "DOKTER : RUMAH SAKIT = ... : ...",
+      "options": { "A": "Buku : Perpustakaan", "B": "Guru : Sekolah", "C": "Meja : Kursi", "D": "Pena : Tinta", "E": "Mobil : Bensin" },
+      "answer": "B",
+      "explanation": "Hubungan katanya adalah 'profesi : tempat bekerja'. Dokter bekerja di rumah sakit, sebagaimana guru bekerja di sekolah.",
+      "difficulty": "Mudah",
+      "source": "Soal latihan verbal orisinal",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TIU-004",
+      "category": "TIU",
+      "subcategory": "Aritmetika",
+      "question": "Sebuah buku dibeli dengan harga Rp80.000 lalu dijual kembali dengan keuntungan 25%. Berapakah harga jual buku tersebut?",
+      "options": { "A": "Rp90.000", "B": "Rp95.000", "C": "Rp100.000", "D": "Rp105.000", "E": "Rp110.000" },
+      "answer": "C",
+      "explanation": "Keuntungan = 25% × Rp80.000 = Rp20.000. Harga jual = Rp80.000 + Rp20.000 = Rp100.000.",
+      "difficulty": "Menengah",
+      "source": "Soal latihan aritmetika orisinal",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TIU-005",
+      "category": "TIU",
+      "subcategory": "Perbandingan kuantitatif",
+      "question": "Jika 4 orang dapat menyelesaikan suatu pekerjaan dalam 6 hari, maka berapa hari yang dibutuhkan oleh 8 orang untuk menyelesaikan pekerjaan yang sama?",
+      "options": { "A": "2 hari", "B": "3 hari", "C": "4 hari", "D": "8 hari", "E": "12 hari" },
+      "answer": "B",
+      "explanation": "Ini adalah perbandingan berbalik nilai. Total beban kerja = 4 × 6 = 24 orang-hari. Jika dikerjakan 8 orang: 24 ÷ 8 = 3 hari.",
+      "difficulty": "Menengah",
+      "source": "Soal latihan kuantitatif orisinal",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TIU-006",
+      "category": "TIU",
+      "subcategory": "Analitis",
+      "question": "Andi lebih tinggi daripada Budi. Citra lebih tinggi daripada Andi. Urutan tinggi badan dari yang paling pendek adalah...",
+      "options": {
+        "A": "Andi, Budi, Citra",
+        "B": "Budi, Andi, Citra",
+        "C": "Citra, Andi, Budi",
+        "D": "Budi, Citra, Andi",
+        "E": "Andi, Citra, Budi"
+      },
+      "answer": "B",
+      "explanation": "Karena Citra > Andi > Budi, maka urutan dari yang paling pendek ke paling tinggi adalah Budi, Andi, Citra.",
+      "difficulty": "Mudah",
+      "source": "Soal latihan analitis orisinal",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TIU-007",
+      "category": "TIU",
+      "subcategory": "Deret angka",
+      "question": "Tentukan angka selanjutnya dari deret berikut: 2, 5, 10, 17, 26, ...",
+      "options": { "A": "33", "B": "35", "C": "37", "D": "39", "E": "41" },
+      "answer": "C",
+      "explanation": "Selisih antarangka bertambah secara berurutan (+3, +5, +7, +9), sehingga selisih berikutnya adalah +11. Jadi 26 + 11 = 37.",
+      "difficulty": "Menengah",
+      "source": "Soal latihan numerik orisinal",
+      "updated_at": "2026-12-24"
     },
     {
       "id": "TKP-001",
@@ -97,17 +230,11 @@
         "D": "Melayani dengan ramah, menjelaskan kekurangan berkas dengan bahasa sederhana, serta memberikan arahan lengkap agar besok tidak bolak-balik.",
         "E": "Meminta rekan kerja lain untuk menanganinya karena Anda sedang bersiap pulang."
       },
-      "weights": {
-        "A": 2,
-        "B": 3,
-        "C": 1,
-        "D": 5,
-        "E": 4
-      },
+      "weights": { "A": 2, "B": 3, "C": 1, "D": 5, "E": 4 },
       "explanation": "Aspek pelayanan publik menilai empati, kejelasan informasi, dan komitmen membantu masyarakat sesuai prosedur dengan ramah dan solutif.",
       "difficulty": "Menengah",
       "source": "Soal latihan TKP orisinal",
-      "updated_at": "2026-12-23"
+      "updated_at": "2026-12-24"
     },
     {
       "id": "TKP-002",
@@ -121,17 +248,83 @@
         "D": "Tetap menggunakan cara manual karena lebih terbiasa.",
         "E": "Menunggu rekan lain yang ahli untuk mengajarkan semuanya."
       },
-      "weights": {
-        "A": 2,
-        "B": 5,
-        "C": 1,
-        "D": 1,
-        "E": 3
-      },
+      "weights": { "A": 2, "B": 5, "C": 1, "D": 1, "E": 3 },
       "explanation": "Skor tertinggi mencerminkan adaptabilitas terhadap teknologi informasi serta semangat kolaborasi dalam meningkatkan kinerja tim.",
       "difficulty": "Menengah",
       "source": "Soal latihan TKP orisinal",
-      "updated_at": "2026-12-23"
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TKP-003",
+      "category": "TKP",
+      "subcategory": "Jejaring kerja",
+      "question": "Anda ditugaskan dalam tim lintas divisi yang anggotanya belum pernah bekerja sama sebelumnya. Agar proyek berjalan lancar, langkah pertama Anda adalah...",
+      "options": {
+        "A": "Bekerja sendiri terlebih dahulu baru menggabungkan hasilnya di akhir.",
+        "B": "Memperkenalkan diri, menyamakan pemahaman target, dan membangun komunikasi terbuka dengan semua anggota.",
+        "C": "Menunggu arahan ketua tim tanpa memberikan masukan.",
+        "D": "Hanya berkomunikasi dengan anggota yang paling dikenal.",
+        "E": "Meminta pindah ke tim lain yang lebih akrab."
+      },
+      "weights": { "A": 2, "B": 5, "C": 3, "D": 1, "E": 1 },
+      "explanation": "Jejaring kerja yang baik dimulai dari keterbukaan komunikasi, penyamaan visi, dan kolaborasi aktif antaranggota.",
+      "difficulty": "Mudah",
+      "source": "Soal latihan TKP orisinal",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TKP-004",
+      "category": "TKP",
+      "subcategory": "Sosial budaya",
+      "question": "Anda ditempatkan di daerah baru yang memiliki adat dan kebiasaan masyarakat sangat berbeda dari daerah asal Anda. Sikap Anda adalah...",
+      "options": {
+        "A": "Menjaga jarak agar tidak terjadi kesalahpahaman.",
+        "B": "Menghormati adat setempat, mempelajari kebiasaan lokal, dan beradaptasi tanpa mengabaikan aturan kerja.",
+        "C": "Meminta masyarakat menyesuaikan diri dengan kebiasaan daerah asal Anda.",
+        "D": "Mengajukan mutasi sesegera mungkin ke daerah asal.",
+        "E": "Berinteraksi seperlunya hanya saat jam kerja."
+      },
+      "weights": { "A": 2, "B": 5, "C": 1, "D": 1, "E": 3 },
+      "explanation": "Kompetensi sosial budaya menilai kemampuan menghargai keberagaman dan beradaptasi secara harmonis di lingkungan baru.",
+      "difficulty": "Mudah",
+      "source": "Soal latihan TKP orisinal",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TKP-005",
+      "category": "TKP",
+      "subcategory": "Profesionalisme",
+      "question": "Atasan memberikan tugas mendadak yang harus selesai sore ini, padahal Anda sudah merencanakan agenda pribadi sepulang kerja. Apa yang Anda lakukan?",
+      "options": {
+        "A": "Menolak tegas karena sudah memiliki janji pribadi.",
+        "B": "Menerima tugas dengan kesal dan mengerjakannya asal-asalan.",
+        "C": "Memprioritaskan tugas kantor hingga selesai dengan baik dan menyesuaikan kembali jadwal pribadi secara bertanggung jawab.",
+        "D": "Melimpahkan tugas tersebut kepada rekan kerja lain.",
+        "E": "Menunda pengerjaannya hingga keesokan hari tanpa memberi tahu atasan."
+      },
+      "weights": { "A": 2, "B": 1, "C": 5, "D": 3, "E": 1 },
+      "explanation": "Profesionalisme ditunjukkan dengan komitmen menyelesaikan tanggung jawab pekerjaan secara optimal dan manajemen prioritas yang tepat.",
+      "difficulty": "Menengah",
+      "source": "Soal latihan TKP orisinal",
+      "updated_at": "2026-12-24"
+    },
+    {
+      "id": "TKP-006",
+      "category": "TKP",
+      "subcategory": "Anti Radikalisme",
+      "question": "Di grup percakapan lingkungan tempat tinggal Anda, seseorang membagikan tautan artikel yang mengajak menolak dasar negara dan memecah belah kerukunan warga. Sikap terbaik Anda adalah...",
+      "options": {
+        "A": "Ikut membagikan tautan tersebut agar orang lain tahu isinya.",
+        "B": "Membiarkan saja tanpa melakukan apa pun.",
+        "C": "Membalas dengan makian dan emosi di grup.",
+        "D": "Tetap tenang, menolak menyebarkannya, mengingatkan pentingnya kerukunan secara santun, serta melaporkannya kepada pengurus lingkungan atau pihak berwenang jika berlanjut.",
+        "E": "Langsung keluar dari grup tanpa memberikan penjelasan apa pun."
+      },
+      "weights": { "A": 1, "B": 2, "C": 2, "D": 5, "E": 3 },
+      "explanation": "Aspek Anti Radikalisme menilai keteguhan terhadap Pancasila dan NKRI, sikap tenang menolak penyebaran paham intoleran, serta langkah pelaporan yang tepat dan damai.",
+      "difficulty": "Menengah",
+      "source": "Soal latihan TKP orisinal",
+      "updated_at": "2026-12-24"
     }
   ]
 }
