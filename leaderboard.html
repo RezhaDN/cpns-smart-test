@@ -163,15 +163,19 @@
       try {
         const res = await fetch(`${SB_URL}/rest/v1/scores?select=user_id,name,twk,tiu,tkp,total`, {
           headers: {
-            "apikey": SB_KEY,
-            "Authorization": `Bearer ${SB_KEY}`
+            "apikey": SB_KEY
           }
         });
-        if (!res.ok) throw new Error("Gagal mengambil data");
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errText}`);
+        }
         rawScores = await res.json();
         render();
       } catch (e) {
-        listEl.innerHTML = `<div class="empty-state">Gagal memuat peringkat online.<br>Pastikan koneksi internet aktif lalu ketuk tombol ↻ di kanan atas.</div>`;
+        document.getElementById("myRankTitle").textContent = "Posisi Anda: Gagal Terhubung";
+        document.getElementById("myRankSub").textContent = "Periksa detail pesan error di bawah";
+        listEl.innerHTML = `<div class="empty-state">Gagal memuat peringkat online.<br><small style="color:#dc2626;word-break:break-word;">${e.message}</small></div>`;
       }
     }
 
@@ -198,7 +202,6 @@
     }
 
     function render() {
-      // Ambil skor terbaik per user_id berdasarkan filter aktif
       const bestByUser = {};
       rawScores.forEach(row => {
         const uid = row.user_id || row.name;
