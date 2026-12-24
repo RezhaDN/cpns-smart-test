@@ -660,6 +660,26 @@
       localStorage.setItem("cpns_history", JSON.stringify(history.slice(0, 20)));
       localStorage.setItem("cpns_streak", String(Math.max(1, Number(localStorage.getItem("cpns_streak") || "0"))));
       loadStats();
+      // Kirim skor ke Supabase agar masuk Peringkat Top 100 real-time
+      const SB_URL = "https://eupiutblkzklrayxsxxz.supabase.co";
+      const SB_KEY = "sb_publishable_4NM_8Ux95t9dTj8aQEcwqA_EnFijkSd";
+      fetch(`${SB_URL}/rest/v1/scores`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SB_KEY,
+          "Authorization": `Bearer ${SB_KEY}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          user_id: String(tgUser.id || "guest"),
+          name: tgUser.first_name || "Peserta",
+          twk: scoreTWK,
+          tiu: scoreTIU,
+          tkp: scoreTKP,
+          total: total
+        })
+      }).catch(() => {});
 
       switchView("view-result");
     }
