@@ -83,6 +83,11 @@
       text-align: center; font-size: 11px; color: var(--muted);
       font-weight: 700; margin: 14px 0 8px; letter-spacing: 1px;
     }
+    .empty-state {
+      text-align: center; color: var(--muted); font-size: 13px;
+      padding: 24px 12px; background: var(--white);
+      border: 1px dashed #CBD5E1; border-radius: 12px; line-height: 1.5;
+    }
     .share-btn {
       width: calc(100% - 32px); margin: 10px 16px 0; padding: 13px;
       background: var(--navy); color: var(--white); border: none; border-radius: 12px;
@@ -127,7 +132,7 @@
   <button class="share-btn" onclick="shareScore()">📤 Bagikan Peringkat ke Teman</button>
 
   <div class="note">
-    Mode lokal (Rp0): Data peserta pembanding digunakan untuk simulasi 100+ peringkat sampai database online dihubungkan. Bukan peringkat resmi seleksi CPNS.
+    Mode lokal (Rp0): Menampilkan skor asli tersimpan di perangkat Anda. Bukan peringkat resmi seleksi CPNS.
   </div>
 
   <script>
@@ -150,25 +155,7 @@
       tkp: Math.max(acc.tkp, h.tkp || 0)
     }), { total: 0, twk: 0, tiu: 0, tkp: 0 });
 
-    // Generate 115 data peserta pembanding deterministik untuk simulasi Top 100+
-    const sampleNames = [
-      "Raka", "Siti", "Dimas", "Nadia", "Fajar", "Dewi", "Bima", "Putri", "Arif", "Laras",
-      "Rizky", "Ayu", "Bagus", "Intan", "Hendra", "Citra", "Yoga", "Maya", "Farhan", "Nisa"
-    ];
-    const initials = ["P.", "N.", "A.", "K.", "R.", "M.", "S.", "W.", "H.", "D."];
-
-    const samplePeers = Array.from({ length: 115 }, (_, i) => {
-      const twk = Math.max(35, 130 - Math.floor(i * 0.72));
-      const tiu = Math.max(40, 150 - Math.floor(i * 0.85));
-      const tkp = Math.max(120, 205 - Math.floor(i * 0.65));
-      return {
-        name: `${sampleNames[i % sampleNames.length]} ${initials[i % initials.length]}`,
-        twk,
-        tiu,
-        tkp,
-        total: twk + tiu + tkp
-      };
-    });
+    const samplePeers = [];
 
     function buildCardHtml(e, rankNum) {
       const badgeCls = rankNum === 1 ? "rank-1" : rankNum === 2 ? "rank-2" : rankNum === 3 ? "rank-3" : "";
@@ -212,11 +199,11 @@
         document.getElementById("myBestScore").textContent = "0";
       }
 
-      // Tampilkan Top 100 tertinggi
       const top100 = entries.slice(0, 100);
-      document.getElementById("rankList").innerHTML = top100.map((e, i) => buildCardHtml(e, i + 1)).join("");
+      document.getElementById("rankList").innerHTML = top100.length > 0
+        ? top100.map((e, i) => buildCardHtml(e, i + 1)).join("")
+        : `<div class="empty-state">Belum ada data peringkat.<br>Selesaikan 1 tes untuk masuk daftar peringkat!</div>`;
 
-      // Jika peringkat peserta > 100, tampilkan paling bawah dengan nomor peringkatnya
       const outsideEl = document.getElementById("outsideMeBox");
       if (myRank > 100) {
         outsideEl.innerHTML = `
