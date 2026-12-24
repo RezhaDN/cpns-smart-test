@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Top 100 Peringkat - CPNS SMART TEST</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-light: #16325C;
+      --accent: #2563EB;
+      --bg: #F4F7FB;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 32px; }
+
+    .topbar {
+      background: var(--navy); color: var(--white); padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .topbar-btn {
+      background: rgba(255,255,255,0.15); color: var(--white); border: none;
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white); padding: 18px 16px 26px; text-align: center;
+      border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
+    }
+    .hero h2 { font-size: 18px; margin-bottom: 4px; }
+    .hero p { font-size: 12px; opacity: 0.85; }
+
+    .my-rank-card {
+      background: var(--white); margin: -18px 16px 14px; padding: 14px;
+      border-radius: 14px; box-shadow: 0 4px 12px rgba(11,31,58,0.08);
+      display: flex; justify-content: space-between; align-items: center;
+      border: 1.5px solid var(--accent);
+    }
+    .my-rank-info strong { font-size: 14px; color: var(--navy); display: block; }
+    .my-rank-info span { font-size: 11px; color: var(--muted); }
+    .my-score { font-size: 20px; font-weight: 800; color: var(--accent); }
+
+    .filters { display: flex; gap: 8px; padding: 0 16px 12px; overflow-x: auto; }
+    .filter-btn {
+      padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--white); color: var(--muted); font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    .list-wrap { padding: 0 16px; }
+    .rank-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px;
+    }
+    .rank-card.is-me { background: #EFF6FF; border-color: var(--accent); border-width: 1.5px; }
+    .rank-num {
+      min-width: 34px; height: 30px; border-radius: 8px; background: var(--bg);
+      color: var(--navy); font-size: 12px; font-weight: 800; padding: 0 4px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .rank-1 { background: #FEF3C7; color: #B45309; }
+    .rank-2 { background: #F1F5F9; color: #475569; }
+    .rank-3 { background: #FFEDD5; color: #9A3412; }
+
+    .rank-detail { flex: 1; min-width: 0; }
+    .rank-name { font-size: 13px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .badge-me {
+      background: var(--accent); color: var(--white); font-size: 9px;
+      font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    }
+    .rank-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .rank-score { font-size: 15px; font-weight: 800; color: var(--navy); }
+
+    .outside-divider {
+      text-align: center; font-size: 11px; color: var(--muted);
+      font-weight: 700; margin: 14px 0 8px; letter-spacing: 1px;
+    }
+    .share-btn {
+      width: calc(100% - 32px); margin: 10px 16px 0; padding: 13px;
+      background: var(--navy); color: var(--white); border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .note {
+      text-align: center; font-size: 11px; color: var(--muted);
+      padding: 14px 16px 0; line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="topbar-btn" onclick="location.href='./index.html'">← Dashboard</button>
+    <div style="font-size:14px;font-weight:700;">Top 100 Peringkat</div>
+    <div style="width:60px;"></div>
+  </div>
+
+  <div class="hero">
+    <h2>🏆 Top 100 Mingguan</h2>
+    <p>100 peringkat tertinggi • Posisi di luar 100 tampil di paling bawah</p>
+  </div>
+
+  <div class="my-rank-card">
+    <div class="my-rank-info">
+      <strong id="myRankTitle">Posisi Anda: -</strong>
+      <span id="myRankSub">Belum ada skor latihan tersimpan</span>
+    </div>
+    <div class="my-score" id="myBestScore">0</div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('total', this)">Total SKD</button>
+    <button class="filter-btn" onclick="setFilter('twk', this)">TWK</button>
+    <button class="filter-btn" onclick="setFilter('tiu', this)">TIU</button>
+    <button class="filter-btn" onclick="setFilter('tkp', this)">TKP</button>
+  </div>
+
+  <div class="list-wrap" id="rankList"></div>
+  <div class="list-wrap" id="outsideMeBox"></div>
+
+  <button class="share-btn" onclick="shareScore()">📤 Bagikan Peringkat ke Teman</button>
+
+  <div class="note">
+    Mode lokal (Rp0): Data peserta pembanding digunakan untuk simulasi 100+ peringkat sampai database online dihubungkan. Bukan peringkat resmi seleksi CPNS.
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let userName = "Anda";
+    if (tg) {
+      tg.ready();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        userName = tg.initDataUnsafe.user.first_name || "Anda";
+      }
+    }
+
+    const history = JSON.parse(localStorage.getItem("cpns_history") || "[]");
+    let currentFilter = "total";
+
+    const myBest = history.reduce((acc, h) => ({
+      total: Math.max(acc.total, h.total || 0),
+      twk: Math.max(acc.twk, h.twk || 0),
+      tiu: Math.max(acc.tiu, h.tiu || 0),
+      tkp: Math.max(acc.tkp, h.tkp || 0)
+    }), { total: 0, twk: 0, tiu: 0, tkp: 0 });
+
+    // Generate 115 data peserta pembanding deterministik untuk simulasi Top 100+
+    const sampleNames = [
+      "Raka", "Siti", "Dimas", "Nadia", "Fajar", "Dewi", "Bima", "Putri", "Arif", "Laras",
+      "Rizky", "Ayu", "Bagus", "Intan", "Hendra", "Citra", "Yoga", "Maya", "Farhan", "Nisa"
+    ];
+    const initials = ["P.", "N.", "A.", "K.", "R.", "M.", "S.", "W.", "H.", "D."];
+
+    const samplePeers = Array.from({ length: 115 }, (_, i) => {
+      const twk = Math.max(35, 130 - Math.floor(i * 0.72));
+      const tiu = Math.max(40, 150 - Math.floor(i * 0.85));
+      const tkp = Math.max(120, 205 - Math.floor(i * 0.65));
+      return {
+        name: `${sampleNames[i % sampleNames.length]} ${initials[i % initials.length]}`,
+        twk,
+        tiu,
+        tkp,
+        total: twk + tiu + tkp
+      };
+    });
+
+    function buildCardHtml(e, rankNum) {
+      const badgeCls = rankNum === 1 ? "rank-1" : rankNum === 2 ? "rank-2" : rankNum === 3 ? "rank-3" : "";
+      const label = rankNum === 1 ? "🥇" : rankNum === 2 ? "🥈" : rankNum === 3 ? "🥉" : `#${rankNum}`;
+      return `
+        <div class="rank-card ${e.isMe ? "is-me" : ""}">
+          <div class="rank-num ${badgeCls}">${label}</div>
+          <div class="rank-detail">
+            <div class="rank-name">${e.name} ${e.isMe ? '<span class="badge-me">Anda</span>' : ''}</div>
+            <div class="rank-sub">TWK ${e.twk} • TIU ${e.tiu} • TKP ${e.tkp}</div>
+          </div>
+          <div class="rank-score">${e[currentFilter]}</div>
+        </div>
+      `;
+    }
+
+    function setFilter(key, btn) {
+      currentFilter = key;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function render() {
+      const entries = [...samplePeers];
+      if (history.length > 0) {
+        entries.push({ name: userName, ...myBest, isMe: true });
+      }
+      entries.sort((a, b) => b[currentFilter] - a[currentFilter]);
+
+      const myIdx = entries.findIndex(e => e.isMe);
+      const myRank = myIdx >= 0 ? myIdx + 1 : 0;
+
+      if (myIdx >= 0) {
+        document.getElementById("myRankTitle").textContent = `Posisi Anda: #${myRank}`;
+        document.getElementById("myRankSub").textContent = `Skor terbaik ${currentFilter.toUpperCase()} dari ${history.length} sesi`;
+        document.getElementById("myBestScore").textContent = entries[myIdx][currentFilter];
+      } else {
+        document.getElementById("myRankTitle").textContent = "Posisi Anda: Belum Masuk";
+        document.getElementById("myRankSub").textContent = "Selesaikan 1 tes untuk masuk peringkat";
+        document.getElementById("myBestScore").textContent = "0";
+      }
+
+      // Tampilkan Top 100 tertinggi
+      const top100 = entries.slice(0, 100);
+      document.getElementById("rankList").innerHTML = top100.map((e, i) => buildCardHtml(e, i + 1)).join("");
+
+      // Jika peringkat peserta > 100, tampilkan paling bawah dengan nomor peringkatnya
+      const outsideEl = document.getElementById("outsideMeBox");
+      if (myRank > 100) {
+        outsideEl.innerHTML = `
+          <div class="outside-divider">• • • Peringkat Anda di Luar Top 100 • • •</div>
+          ${buildCardHtml(entries[myIdx], myRank)}
+        `;
+      } else {
+        outsideEl.innerHTML = "";
+      }
+    }
+
+    function shareScore() {
+      const teks = `Skor terbaik latihan ${currentFilter.toUpperCase()} saya di CPNS SMART TEST: ${myBest[currentFilter]} poin! Yuk ikut latihan SKD CPNS gratis di Telegram.`;
+      if (navigator.clipboard) navigator.clipboard.writeText(teks).catch(() => {});
+      if (tg && tg.showAlert) tg.showAlert("Teks skor berhasil disalin! Tempel ke grup Telegram atau WhatsApp untuk mengajak teman.");
+      else alert("Teks skor disalin:\n\n" + teks);
+    }
+
+    render();
+  </script>
+</body>
+</html>
