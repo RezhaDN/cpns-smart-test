@@ -103,18 +103,18 @@
   <div class="topbar">
     <button class="topbar-btn" onclick="location.href='./index.html'">← Dashboard</button>
     <div style="font-size:14px;font-weight:700;">Top 100 Peringkat</div>
-    <div style="width:60px;"></div>
+    <button class="topbar-btn" onclick="loadScores()">↻</button>
   </div>
 
   <div class="hero">
-    <h2>🏆 Top 100 Mingguan</h2>
+    <h2>🏆 Top 100 Real-Time</h2>
     <p>100 peringkat tertinggi • Posisi di luar 100 tampil di paling bawah</p>
   </div>
 
   <div class="my-rank-card">
     <div class="my-rank-info">
-      <strong id="myRankTitle">Posisi Anda: -</strong>
-      <span id="myRankSub">Belum ada skor latihan tersimpan</span>
+      <strong id="myRankTitle">Posisi Anda: Memuat...</strong>
+      <span id="myRankSub">Menghubungkan ke server peringkat</span>
     </div>
     <div class="my-score" id="myBestScore">0</div>
   </div>
@@ -126,36 +126,54 @@
     <button class="filter-btn" onclick="setFilter('tkp', this)">TKP</button>
   </div>
 
-  <div class="list-wrap" id="rankList"></div>
+  <div class="list-wrap" id="rankList">
+    <div class="empty-state">Memuat data peringkat dari server...</div>
+  </div>
   <div class="list-wrap" id="outsideMeBox"></div>
 
   <button class="share-btn" onclick="shareScore()">📤 Bagikan Peringkat ke Teman</button>
 
   <div class="note">
-    Mode lokal (Rp0): Menampilkan skor asli tersimpan di perangkat Anda. Bukan peringkat resmi seleksi CPNS.
+    Peringkat real-time berbasis skor terbaik tiap peserta di CPNS SMART TEST.<br>
+    Bukan peringkat resmi seleksi CPNS.
   </div>
 
   <script>
+    const SB_URL = "https://eupiutblkzklrayxsxxz.supabase.co";
+    const SB_KEY = "sb_publishable_4NM_8Ux95t9dTj8aQEcwqA_EnFijkSd";
+
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    let userName = "Anda";
+    let myUserId = "guest";
+    let myUserName = "Anda";
     if (tg) {
       tg.ready();
       if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        userName = tg.initDataUnsafe.user.first_name || "Anda";
+        myUserId = String(tg.initDataUnsafe.user.id || "guest");
+        myUserName = tg.initDataUnsafe.user.first_name || "Anda";
       }
     }
 
-    const history = JSON.parse(localStorage.getItem("cpns_history") || "[]");
+    let rawScores = [];
     let currentFilter = "total";
+    let myCurrentBest = 0;
 
-    const myBest = history.reduce((acc, h) => ({
-      total: Math.max(acc.total, h.total || 0),
-      twk: Math.max(acc.twk, h.twk || 0),
-      tiu: Math.max(acc.tiu, h.tiu || 0),
-      tkp: Math.max(acc.tkp, h.tkp || 0)
-    }), { total: 0, twk: 0, tiu: 0, tkp: 0 });
-
-    const samplePeers = [];
+    async function loadScores() {
+      const listEl = document.getElementById("rankList");
+      listEl.innerHTML = `<div class="empty-state">Memuat data peringkat...</div>`;
+      try {
+        const res = await fetch(`${SB_URL}/rest/v1/scores?select=user_id,name,twk,tiu,tkp,total`, {
+          headers: {
+            "apikey": SB_KEY,
+            "Authorization": `Bearer ${SB_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error("Gagal mengambil data");
+        rawScores = await res.json();
+        render();
+      } catch (e) {
+        listEl.innerHTML = `<div class="empty-state">Gagal memuat peringkat online.<br>Pastikan koneksi internet aktif lalu ketuk tombol ↻ di kanan atas.</div>`;
+      }
+    }
 
     function buildCardHtml(e, rankNum) {
       const badgeCls = rankNum === 1 ? "rank-1" : rankNum === 2 ? "rank-2" : rankNum === 3 ? "rank-3" : "";
@@ -180,20 +198,36 @@
     }
 
     function render() {
-      const entries = [...samplePeers];
-      if (history.length > 0) {
-        entries.push({ name: userName, ...myBest, isMe: true });
-      }
+      // Ambil skor terbaik per user_id berdasarkan filter aktif
+      const bestByUser = {};
+      rawScores.forEach(row => {
+        const uid = row.user_id || row.name;
+        if (!bestByUser[uid] || (row[currentFilter] || 0) > (bestByUser[uid][currentFilter] || 0)) {
+          bestByUser[uid] = {
+            user_id: uid,
+            name: row.name || "Peserta",
+            twk: row.twk || 0,
+            tiu: row.tiu || 0,
+            tkp: row.tkp || 0,
+            total: row.total || 0,
+            isMe: uid === myUserId
+          };
+        }
+      });
+
+      const entries = Object.values(bestByUser);
       entries.sort((a, b) => b[currentFilter] - a[currentFilter]);
 
       const myIdx = entries.findIndex(e => e.isMe);
       const myRank = myIdx >= 0 ? myIdx + 1 : 0;
 
       if (myIdx >= 0) {
+        myCurrentBest = entries[myIdx][currentFilter];
         document.getElementById("myRankTitle").textContent = `Posisi Anda: #${myRank}`;
-        document.getElementById("myRankSub").textContent = `Skor terbaik ${currentFilter.toUpperCase()} dari ${history.length} sesi`;
-        document.getElementById("myBestScore").textContent = entries[myIdx][currentFilter];
+        document.getElementById("myRankSub").textContent = `Skor terbaik ${currentFilter.toUpperCase()} dari ${entries.length} peserta`;
+        document.getElementById("myBestScore").textContent = myCurrentBest;
       } else {
+        myCurrentBest = 0;
         document.getElementById("myRankTitle").textContent = "Posisi Anda: Belum Masuk";
         document.getElementById("myRankSub").textContent = "Selesaikan 1 tes untuk masuk peringkat";
         document.getElementById("myBestScore").textContent = "0";
@@ -202,7 +236,7 @@
       const top100 = entries.slice(0, 100);
       document.getElementById("rankList").innerHTML = top100.length > 0
         ? top100.map((e, i) => buildCardHtml(e, i + 1)).join("")
-        : `<div class="empty-state">Belum ada data peringkat.<br>Selesaikan 1 tes untuk masuk daftar peringkat!</div>`;
+        : `<div class="empty-state">Belum ada peserta di peringkat.<br>Jadilah yang pertama dengan menyelesaikan 1 tes!</div>`;
 
       const outsideEl = document.getElementById("outsideMeBox");
       if (myRank > 100) {
@@ -216,13 +250,13 @@
     }
 
     function shareScore() {
-      const teks = `Skor terbaik latihan ${currentFilter.toUpperCase()} saya di CPNS SMART TEST: ${myBest[currentFilter]} poin! Yuk ikut latihan SKD CPNS gratis di Telegram.`;
+      const teks = `Skor terbaik latihan ${currentFilter.toUpperCase()} saya di CPNS SMART TEST: ${myCurrentBest} poin! Yuk ikut latihan SKD CPNS gratis di Telegram.`;
       if (navigator.clipboard) navigator.clipboard.writeText(teks).catch(() => {});
       if (tg && tg.showAlert) tg.showAlert("Teks skor berhasil disalin! Tempel ke grup Telegram atau WhatsApp untuk mengajak teman.");
       else alert("Teks skor disalin:\n\n" + teks);
     }
 
-    render();
+    loadScores();
   </script>
 </body>
 </html>
