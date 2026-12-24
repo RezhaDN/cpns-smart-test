@@ -265,4 +265,391 @@
       </button>
 
       <button class="menu-card" onclick="showBankInfo()">
-        <div class="menu-icon
+        <div class="menu-icon">📖</div>
+        <div class="menu-title">Info Bank Soal</div>
+        <div class="menu-sub">Jumlah & kategori</div>
+      </button>
+    </div>
+
+    <div class="footer-note">
+      Aplikasi latihan mandiri • Bukan aplikasi resmi pemerintah/BKN.<br>
+      Acuan ambang batas umum SKD: KepmenPANRB No. 321 Tahun 2024.
+    </div>
+  </div>
+
+  <!-- EXAM VIEW -->
+  <div id="view-exam" class="hidden">
+    <div class="topbar">
+      <button class="topbar-btn" onclick="confirmExit()">← Keluar</button>
+      <div class="timer-pill" id="timerDisplay">100:00</div>
+      <button class="topbar-btn" onclick="confirmFinish()">Selesai</button>
+    </div>
+
+    <div class="exam-wrap">
+      <div class="q-meta">
+        <span id="qProgress">Soal 1 / 10</span>
+        <span class="q-cat" id="qCategory">TWK</span>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" id="qText">Memuat soal...</div>
+        <div id="optionsContainer"></div>
+      </div>
+
+      <div class="exam-nav">
+        <button class="nav-btn" onclick="prevQuestion()">← Sebelumnya</button>
+        <button class="nav-btn primary" id="nextBtn" onclick="nextQuestion()">Berikutnya →</button>
+      </div>
+
+      <div class="grid-card">
+        <div class="grid-title">Navigasi Nomor Soal</div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT VIEW -->
+  <div id="view-result" class="hidden">
+    <div class="result-hero">
+      <div style="font-size:12px;opacity:0.85;" id="resultTitle">Hasil Latihan</div>
+      <div class="result-total" id="resultTotal">0</div>
+      <div class="result-summary" id="resultSummary">Benar: 0 | Salah: 0 | Kosong: 0</div>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-box">
+        <div class="lbl">TWK</div>
+        <div class="val" id="scoreTWK">0</div>
+        <div id="pgTWK"></div>
+      </div>
+      <div class="score-box">
+        <div class="lbl">TIU</div>
+        <div class="val" id="scoreTIU">0</div>
+        <div id="pgTIU"></div>
+      </div>
+      <div class="score-box">
+        <div class="lbl">TKP</div>
+        <div class="val" id="scoreTKP">0</div>
+        <div id="pgTKP"></div>
+      </div>
+    </div>
+
+    <div class="eval-box" id="evalBox"></div>
+
+    <div class="result-actions">
+      <button class="nav-btn primary" onclick="backToDashboard(true)">🏠 Dashboard</button>
+      <button class="nav-btn finish" onclick="location.href='./leaderboard.html'">🏆 Peringkat</button>
+    </div>
+
+    <div class="section-title">Pembahasan Jawaban</div>
+    <div class="review-wrap" id="reviewContainer"></div>
+  </div>
+
+  <!-- POPUP AD -->
+  <div id="adPopup" class="ad-overlay hidden">
+    <div class="ad-modal">
+      <button class="ad-close" onclick="closePopup()">×</button>
+      <div class="ad-tag">SPONSOR</div>
+      <div class="ad-title">Tingkatkan Skor SKD Anda!</div>
+      <div class="ad-desc">Dapatkan akses tryout tambahan, rangkuman materi TWK-TIU-TKP, dan tips lolos passing grade CPNS.</div>
+      <a class="ad-cta" href="https://t.me/" target="_blank" onclick="closePopup()">Cek Rekomendasi</a>
+    </div>
+  </div>
+
+  <script>
+    const PASSING_GRADE = { TWK: 65, TIU: 80, TKP: 166 };
+    const SB_URL = "https://eupiutblkzklrayxsxxz.supabase.co";
+    const SB_KEY = "sb_publishable_4NM_8Ux95t9dTj8aQEcwqA_EnFijkSd";
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let tgUser = { id: "guest", first_name: "Peserta" };
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        tgUser = tg.initDataUnsafe.user;
+      }
+    }
+    document.getElementById("greetText").textContent = `Halo, ${tgUser.first_name || "Peserta"}! Siap latihan SKD hari ini?`;
+
+    let db = { config: {}, questions: [] };
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let timerInterval = null;
+    let remainingSec = 6000;
+    let currentExamTitle = "Simulasi SKD";
+
+    function showNotice(msg) {
+      if (tg && tg.showAlert) tg.showAlert(msg);
+      else alert(msg);
+    }
+
+    function switchView(id) {
+      ["view-dashboard", "view-exam", "view-result"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function openPopup() { document.getElementById("adPopup").classList.remove("hidden"); }
+    function closePopup() { document.getElementById("adPopup").classList.add("hidden"); }
+
+    async function loadQuestionBank() {
+      try {
+        const res = await fetch("./questions.json?v=" + Date.now());
+        if (!res.ok) throw new Error("Gagal memuat questions.json");
+        db = await res.json();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function loadStats() {
+      const history = JSON.parse(localStorage.getItem("cpns_history") || "[]");
+      const best = history.reduce((m, h) => Math.max(m, h.total || 0), 0);
+      const streak = localStorage.getItem("cpns_streak") || "0";
+      document.getElementById("statTests").textContent = history.length;
+      document.getElementById("statBest").textContent = best;
+      document.getElementById("statStreak").textContent = streak;
+    }
+
+    function startExam(mode) {
+      if (!db.questions || db.questions.length === 0) {
+        showNotice("Bank soal sedang dimuat. Silakan coba beberapa detik lagi.");
+        return;
+      }
+      if (mode === "SKD") {
+        activeQuestions = [...db.questions];
+        remainingSec = 100 * 60;
+        currentExamTitle = "Simulasi SKD Lengkap";
+      } else {
+        activeQuestions = db.questions.filter(q => q.category === mode);
+        remainingSec = Math.max(15, activeQuestions.length) * 60;
+        currentExamTitle = `Latihan ${mode}`;
+      }
+      if (activeQuestions.length === 0) {
+        showNotice(`Belum ada soal untuk kategori ${mode}.`);
+        return;
+      }
+      currentIndex = 0;
+      userAnswers = {};
+      switchView("view-exam");
+      renderQuestion();
+      renderNavGrid();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      const update = () => {
+        const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+        const s = String(remainingSec % 60).padStart(2, "0");
+        document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+        if (remainingSec <= 0) {
+          clearInterval(timerInterval);
+          showNotice("Waktu ujian telah habis! Jawaban Anda akan dinilai otomatis.");
+          finishExam();
+        }
+        remainingSec--;
+      };
+      update();
+      timerInterval = setInterval(update, 1000);
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      document.getElementById("qProgress").textContent = `Soal ${currentIndex + 1} / ${activeQuestions.length}`;
+      document.getElementById("qCategory").textContent = q.category;
+      document.getElementById("qText").textContent = q.question;
+
+      const optEl = document.getElementById("optionsContainer");
+      optEl.innerHTML = "";
+      Object.entries(q.options).forEach(([key, val]) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn" + (userAnswers[q.id] === key ? " selected" : "");
+        btn.innerHTML = `<span class="opt-key">${key}.</span><span>${val}</span>`;
+        btn.onclick = () => {
+          userAnswers[q.id] = key;
+          renderQuestion();
+          renderNavGrid();
+        };
+        optEl.appendChild(btn);
+      });
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = currentIndex === activeQuestions.length - 1 ? "Selesai & Nilai" : "Berikutnya →";
+      nextBtn.className = currentIndex === activeQuestions.length - 1 ? "nav-btn finish" : "nav-btn primary";
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      activeQuestions.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "grid-dot" + (idx === currentIndex ? " current" : userAnswers[q.id] ? " answered" : "");
+        dot.textContent = idx + 1;
+        dot.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+          renderNavGrid();
+        };
+        grid.appendChild(dot);
+      });
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        renderNavGrid();
+      } else {
+        confirmFinish();
+      }
+    }
+
+    function confirmExit() {
+      if (confirm("Keluar dari ujian? Progres jawaban sesi ini akan hilang.")) {
+        clearInterval(timerInterval);
+        backToDashboard(false);
+      }
+    }
+
+    function confirmFinish() {
+      const belum = activeQuestions.filter(q => !userAnswers[q.id]).length;
+      const pesan = belum > 0
+        ? `Masih ada ${belum} soal belum dijawab. Yakin ingin mengakhiri ujian?`
+        : "Semua soal sudah dijawab. Akhiri ujian dan lihat nilai sekarang?";
+      if (confirm(pesan)) finishExam();
+    }
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      const scoring = (db.config && db.config.skd && db.config.skd.scoring) || {
+        TWK: { correct: 5, wrong: 0, empty: 0 },
+        TIU: { correct: 5, wrong: 0, empty: 0 },
+        TKP: { empty: 0 }
+      };
+
+      let scoreTWK = 0, scoreTIU = 0, scoreTKP = 0;
+      let benar = 0, salah = 0, kosong = 0;
+      const reviewEl = document.getElementById("reviewContainer");
+      reviewEl.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[q.id] || null;
+        let badgeHtml = "", detailText = "";
+        if (q.category === "TKP") {
+          const pts = chosen ? ((q.weights && q.weights[chosen]) || 0) : (scoring.TKP.empty || 0);
+          scoreTKP += pts;
+          if (!chosen) kosong++;
+          badgeHtml = `<span class="review-badge rb-tkp">TKP • Skor: ${pts} poin</span>`;
+          detailText = `<strong>Jawaban Anda:</strong> ${chosen ? chosen + ". " + q.options[chosen] : "Kosong"}`;
+        } else {
+          const isCorrect = chosen === q.answer;
+          if (!chosen) {
+            kosong++;
+            badgeHtml = `<span class="review-badge rb-bad">${q.category} • Kosong (0)</span>`;
+          } else if (isCorrect) {
+            benar++;
+            const pts = scoring[q.category].correct;
+            if (q.category === "TWK") scoreTWK += pts;
+            if (q.category === "TIU") scoreTIU += pts;
+            badgeHtml = `<span class="review-badge rb-ok">${q.category} • Benar (+${pts})</span>`;
+          } else {
+            salah++;
+            badgeHtml = `<span class="review-badge rb-bad">${q.category} • Salah (0)</span>`;
+          }
+          detailText = `<strong>Jawaban Anda:</strong> ${chosen || "Kosong"} | <strong>Kunci:</strong> ${q.answer}`;
+        }
+
+        const card = document.createElement("div");
+        card.className = "review-card";
+        card.innerHTML = `
+          ${badgeHtml}
+          <div style="font-size:14px;font-weight:600;margin-bottom:6px;">${idx + 1}. ${q.question}</div>
+          <div style="font-size:12px;color:#475569;">${detailText}</div>
+          <div class="exp-box"><strong>Pembahasan:</strong> ${q.explanation}</div>
+        `;
+        reviewEl.appendChild(card);
+      });
+
+      const total = scoreTWK + scoreTIU + scoreTKP;
+      document.getElementById("resultTitle").textContent = currentExamTitle;
+      document.getElementById("resultTotal").textContent = total;
+      document.getElementById("resultSummary").textContent = `Benar: ${benar} | Salah: ${salah} | Kosong: ${kosong}`;
+      document.getElementById("scoreTWK").textContent = scoreTWK;
+      document.getElementById("scoreTIU").textContent = scoreTIU;
+      document.getElementById("scoreTKP").textContent = scoreTKP;
+
+      const pgBadge = (val, min) => val >= min
+        ? `<span class="pg-tag pg-pass">Lulus PG</span>`
+        : `<span class="pg-tag pg-fail">Belum PG</span>`;
+      document.getElementById("pgTWK").innerHTML = pgBadge(scoreTWK, PASSING_GRADE.TWK);
+      document.getElementById("pgTIU").innerHTML = pgBadge(scoreTIU, PASSING_GRADE.TIU);
+      document.getElementById("pgTKP").innerHTML = pgBadge(scoreTKP, PASSING_GRADE.TKP);
+
+      const allPass = scoreTWK >= PASSING_GRADE.TWK && scoreTIU >= PASSING_GRADE.TIU && scoreTKP >= PASSING_GRADE.TKP;
+      document.getElementById("evalBox").innerHTML = allPass
+        ? `<strong>Evaluasi:</strong> Selamat! Skor Anda sudah memenuhi acuan ambang batas umum SKD.`
+        : `<strong>Evaluasi:</strong> Terus berlatih agar mencapai acuan ambang batas umum (TWK 65, TIU 80, TKP 166).`;
+
+      const history = JSON.parse(localStorage.getItem("cpns_history") || "[]");
+      history.unshift({
+        date: new Date().toLocaleDateString("id-ID"),
+        title: currentExamTitle, total, twk: scoreTWK, tiu: scoreTIU, tkp: scoreTKP
+      });
+      localStorage.setItem("cpns_history", JSON.stringify(history.slice(0, 20)));
+      localStorage.setItem("cpns_streak", String(Math.max(1, Number(localStorage.getItem("cpns_streak") || 0))));
+      loadStats();
+
+      // Kirim skor ke Supabase agar masuk Peringkat Top 100 real-time
+      fetch(`${SB_URL}/rest/v1/scores`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SB_KEY,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          user_id: String(tgUser.id || "guest"),
+          name: tgUser.first_name || "Peserta",
+          twk: scoreTWK,
+          tiu: scoreTIU,
+          tkp: scoreTKP,
+          total: total
+        })
+      }).catch(() => {});
+
+      switchView("view-result");
+    }
+
+    function backToDashboard(showAd) {
+      switchView("view-dashboard");
+      if (showAd) openPopup();
+    }
+
+    function showBankInfo() {
+      const twk = db.questions.filter(q => q.category === "TWK").length;
+      const tiu = db.questions.filter(q => q.category === "TIU").length;
+      const tkp = db.questions.filter(q => q.category === "TKP").length;
+      showNotice(`Bank Soal Aktif:\n• TWK: ${twk} soal\n• TIU: ${tiu} soal\n• TKP: ${tkp} soal\nTotal: ${db.questions.length} soal`);
+    }
+
+    function showProfile() {
+      showNotice(`Profil Peserta\nNama: ${tgUser.first_name || "Peserta"}\nTelegram ID: ${tgUser.id || "guest"}`);
+    }
+
+    loadStats();
+    loadQuestionBank();
+  </script>
+</body>
+</html>
